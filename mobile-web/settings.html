@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#0b1e3b" />
+  <title>Company Settings</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body data-page="settings">
+  <div class="app-shell" id="app-shell">
+    <header class="topbar">
+      <img src="./pics/IMG-20220902-WA0001.jpg" alt="Company Logo" width="95px" />
+      <h1></h1>
+      <div><button id="theme-toggle" class="btn">Dark Mode</button><button class="btn btn-primary" onclick="logout()">Log-Out</button><span id="active-user"></span></div>
+    </header>
+    <nav class="top-menu">
+      <button class="menu-btn" onclick="window.location.href='dashboard.html'">Dashboard</button>
+      <button class="menu-btn" onclick="window.location.href='marketing.html'">Marketing & Analysis</button>
+      <button class="menu-btn" onclick="window.location.href='advertising.html'">Advertising</button>
+      <button class="menu-btn" onclick="window.location.href='socialmedia.html'">Social Media</button>
+      <button class="menu-btn" onclick="window.location.href='campaigns.html'">Email & SMS Campaigns</button>
+      <button class="menu-btn" onclick="window.location.href='appointments.html'">Calendar / Appointments</button>
+      <button class="menu-btn" onclick="window.location.href='humanresources.html'">Human Resources</button>
+      <button class="menu-btn" onclick="window.location.href='clients.html'">Clients</button>
+      <button class="menu-btn" onclick="window.location.href='projects.html'">Project Management</button>
+      <button class="menu-btn" onclick="window.location.href='product.html'">Product Profit</button>
+      <button class="menu-btn" onclick="window.location.href='employees.html'">Employee Management</button>
+      <button class="menu-btn" onclick="window.location.href='finance.html'">Finance & Payroll</button>
+      <button class="menu-btn" onclick="window.location.href='settings.html'">Company Settings</button>
+      <button class="menu-btn" onclick="window.location.href='it-control.html'" style="display:none" id="it-menu-btn">IT Control Center</button>
+    </nav>
+    <main class="main">
+      <section id="settings" class="panel active">
+        <h2>Company Settings</h2>
+        <p class="subtext">Finance, IT, and Admin users can keep the company identity, logo, and banking profile in sync from here.</p>
+        <div class="settings-summary">
+          <p><strong>Company:</strong> <span id="company-current-name">Not set</span></p>
+          <p><strong>Address:</strong> <span id="company-current-address">Not set</span></p>
+          <p><strong>Phone:</strong> <span id="company-current-phone">Not set</span></p>
+          <p><strong>Email:</strong> <span id="company-current-email">Not set</span></p>
+          <p><strong>Current identity:</strong> <span id="company-current-tagline">Not set</span></p>
+          <p><strong>Primary contact:</strong> <span id="company-current-contact">Not set</span></p>
+          <p><strong>Website:</strong> <span id="company-current-website">Not set</span></p>
+          <p><strong>Logo:</strong> <span id="company-current-logo">Default company logo</span></p>
+          <p><strong>Banking:</strong> <span id="company-current-bank">Not set</span></p>
+          <p><strong>Debit order:</strong> <span id="company-current-debit-order">Not set</span></p>
+          <p><strong>Sync notes:</strong> <span id="company-current-sync-notes"></span></p>
+        </div>
+        <form id="company-form" onsubmit="submitCompany(event)">
+          <label>Company Name<input type="text" id="company-name" required /></label>
+          <label>Address<textarea id="company-address"></textarea></label>
+          <label>Phone<input type="text" id="company-phone" /></label>
+          <label>Email<input type="email" id="company-email" /></label>
+          <label>Website<input type="url" id="company-website" /></label>
+          <label>Contact Person<input type="text" id="company-contact-name" /></label>
+          <label>Contact Title<input type="text" id="company-contact-title" /></label>
+          <label>Brand Tagline<input type="text" id="company-tagline" /></label>
+          <label>Logo Path / URL<input type="text" id="company-logo-url" placeholder="./pics/IMG-20220902-WA0001.jpg" /></label>
+          <label>Bank Name<input type="text" id="company-bank-name" /></label>
+          <label>Bank Account Name<input type="text" id="company-bank-account-name" /></label>
+          <label>Bank Account Number<input type="text" id="company-bank-account-number" /></label>
+          <label>Branch Code<input type="text" id="company-bank-branch-code" /></label>
+          <label>Account Type<input type="text" id="company-bank-account-type" placeholder="Business Cheque" /></label>
+          <label>Debit Order Reference<input type="text" id="company-debit-order-reference" /></label>
+          <label>Debit Order Collection Day<input type="number" id="company-debit-order-day" min="1" max="31" /></label>
+          <label>Identity / Sync Notes<textarea id="company-sync-notes"></textarea></label>
+          <button type="submit" class="btn">Save Company Info</button>
+        </form>
+      </section>
+    </main>
+  </div>
+  <script src="./build-config.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>

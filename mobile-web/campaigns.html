@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#0b1e3b" />
+  <title>Campaigns</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body data-page="campaigns">
+  <div class="app-shell" id="app-shell">
+    <header class="topbar">
+      <img src="./pics/IMG-20220902-WA0001.jpg" alt="Company Logo" width="95">
+      <h1></h1>
+      <div><button id="theme-toggle" class="btn">Dark Mode</button><button class="btn btn-primary" onclick="logout()">Log-Out</button><span id="active-user"></span></div>
+    </header>
+    <nav class="top-menu">
+      <button class="menu-btn" onclick="window.location.href='dashboard.html'">Dashboard</button>
+      <button class="menu-btn" onclick="window.location.href='marketing.html'">Marketing & Analysis</button>
+      <button class="menu-btn" onclick="window.location.href='advertising.html'">Advertising</button>
+      <button class="menu-btn" onclick="window.location.href='socialmedia.html'">Social Media</button>
+      <button class="menu-btn" onclick="window.location.href='campaigns.html'">Email & SMS Campaigns</button>
+      <button class="menu-btn" onclick="window.location.href='appointments.html'">Calendar / Appointments</button>
+      <button class="menu-btn" onclick="window.location.href='humanresources.html'">Human Resources</button>
+      <button class="menu-btn" onclick="window.location.href='clients.html'">Clients</button>
+      <button class="menu-btn" onclick="window.location.href='projects.html'">Project Management</button><button class="menu-btn" onclick="window.location.href='product.html'">Product Profit</button>
+      <button class="menu-btn" onclick="window.location.href='employees.html'">Employee Management</button>
+      <button class="menu-btn" onclick="window.location.href='finance.html'">Quotation & Invoice</button>
+      <button class="menu-btn" onclick="window.location.href='settings.html'">Company Settings</button>
+      <button class="menu-btn" onclick="window.location.href='it-control.html'" style="display:none" id="it-menu-btn">IT Control Center</button>
+    </nav>
+    <main class="main">
+      <section id="campaigns" class="panel active">
+        <h2>Email And SMS Campaign Studio</h2>
+        <div class="cards dashboard-cards">
+          <div class="card"><strong id="campaign-total-sent">0</strong><span>Total delivered</span></div>
+          <div class="card"><strong id="campaign-total-replies">0</strong><span>Total replies</span></div>
+          <div class="card"><strong id="campaign-average-open">0%</strong><span>Average open rate</span></div>
+          <div class="card"><strong id="campaign-average-click">0%</strong><span>Average click rate</span></div>
+        </div>
+        <div class="dashboard-grid">
+          <section class="it-card">
+            <h3>Delivery Configuration</h3>
+            <p class="subtext">Admin and IT can configure live email and SMS delivery for this page.</p>
+            <div id="campaign-config-status" class="asset-meta"></div>
+            <form id="campaign-config-form">
+              <div class="it-grid">
+                <section class="it-card">
+                  <h4>Email SMTP</h4>
+                  <label class="it-checkbox"><input id="cfg-email-enabled" type="checkbox" /> Enable email sending</label>
+                  <label>SMTP Host<input id="cfg-smtp-host" type="text" placeholder="smtp.office365.com" /></label>
+                  <label>SMTP Port<input id="cfg-smtp-port" type="number" placeholder="587" /></label>
+                  <label class="it-checkbox"><input id="cfg-smtp-secure" type="checkbox" /> Use secure SMTP/TLS</label>
+                  <label>SMTP Username<input id="cfg-smtp-username" type="text" /></label>
+                  <label>SMTP Password<input id="cfg-smtp-password" type="password" /></label>
+                  <label>From Name<input id="cfg-smtp-from-name" type="text" placeholder="M AFRI SCI ENGINEERING & CONSTRUCTION" /></label>
+                  <label>From Email<input id="cfg-smtp-from-email" type="email" placeholder="sales@company.com" /></label>
+                  <label>Reply-To Email<input id="cfg-smtp-reply-to" type="email" placeholder="support@company.com" /></label>
+                </section>
+                <section class="it-card">
+                  <h4>SMS Gateway</h4>
+                  <label class="it-checkbox"><input id="cfg-sms-enabled" type="checkbox" /> Enable SMS sending</label>
+                  <label>Provider Webhook URL<input id="cfg-sms-provider-url" type="url" placeholder="https://sms-provider.example/send" /></label>
+                  <label>Authorization Token<input id="cfg-sms-auth-token" type="password" /></label>
+                  <label>Sender ID<input id="cfg-sms-sender-id" type="text" placeholder="MAFRISCI" /></label>
+                  <label>Extra Headers JSON<textarea id="cfg-sms-webhook-headers" rows="6" placeholder='{"X-Api-Key":"value"}'></textarea></label>
+                  <p class="subtext">The SMS request posts JSON with `to`, `message`, `senderId`, `subject`, and `campaignId`.</p>
+                </section>
+              </div>
+              <div class="form-actions">
+                <button type="submit" class="btn btn-primary">Save Delivery Config</button>
+              </div>
+            </form>
+          </section>
+          <section class="it-card">
+            <h3>Campaign Builder</h3>
+            <form id="campaign-form" onsubmit="submitCampaign(event)">
+              <input type="hidden" id="campaign-edit-id" />
+              <div class="department-form-grid">
+                <label>Type<select id="campaign-type"><option value="email">Email</option><option value="sms">SMS</option></select></label>
+                <label>Template Name<input type="text" id="campaign-template-name" placeholder="Lead Nurture / Promo Blast" /></label>
+                <label>Channel Account<input type="text" id="campaign-channel-account" placeholder="sales@company.com / Bulk SMS Line 1" /></label>
+                <label>Audience Segment<input type="text" id="campaign-audience" placeholder="Warm leads, Existing clients, New prospects" /></label>
+                <label>Status<select id="campaign-status"><option value="draft">Draft</option><option value="scheduled">Scheduled</option><option value="ready">Ready To Send</option></select></label>
+                <label>Journey Stage<select id="campaign-journey-stage"><option>Lead Capture</option><option>Nurture</option><option>Proposal</option><option>Client Retention</option><option>Reactivation</option></select></label>
+                <label>Scheduled For<input type="datetime-local" id="campaign-scheduled-for" /></label>
+                <label>A/B Variant<input type="text" id="campaign-ab-variant" placeholder="A, B, Subject line test" /></label>
+                <label>Unsubscribe Group<input type="text" id="campaign-unsubscribe-group" placeholder="Newsletter, Promotions, Project Updates" /></label>
+                <label>Subject<input type="text" id="campaign-subject" required /></label>
+                <label>Preview Text<input type="text" id="campaign-preview-text" placeholder="What recipients see before opening" /></label>
+                <label>CTA<input type="text" id="campaign-cta" placeholder="Book a consultation, Reply YES, View proposal" /></label>
+                <label class="department-form-span">Message<textarea id="campaign-message" required rows="6"></textarea></label>
+                <label class="department-form-span">Recipients (comma-separated)<input type="text" id="campaign-recipients" required /></label>
+                <label>Delivery Count<input type="number" id="campaign-delivery-count" min="0" value="0" /></label>
+                <label>Open Rate %<input type="number" id="campaign-open-rate" min="0" max="100" value="0" step="0.1" /></label>
+                <label>Click Rate %<input type="number" id="campaign-click-rate" min="0" max="100" value="0" step="0.1" /></label>
+                <label>Replies<input type="number" id="campaign-replies" min="0" value="0" /></label>
+                <label>Conversions<input type="number" id="campaign-conversions" min="0" value="0" /></label>
+                <label class="department-form-span">Notes<textarea id="campaign-notes" rows="3"></textarea></label>
+              </div>
+              <div class="form-actions">
+                <button type="submit" class="btn" id="campaign-submit" data-default-label="Create Campaign">Create Campaign</button>
+                <button type="button" class="btn btn-secondary" onclick="resetInlineEditor('campaign-form','campaign-edit-id','campaign-submit'); document.getElementById('campaign-form').reset();">Cancel Edit</button>
+              </div>
+            </form>
+          </section>
+        </div>
+        <div class="dashboard-grid">
+          <section class="it-card">
+            <h3>Campaign Performance Snapshot</h3>
+            <canvas id="campaign-delivery-chart" width="600" height="250"></canvas>
+            <canvas id="campaign-engagement-chart" width="600" height="250"></canvas>
+          </section>
+          <section class="it-card">
+            <h3>Send Queue Guidance</h3>
+            <div id="campaign-playbook" class="admin-list"></div>
+          </section>
+        </div>
+        <section class="it-card">
+          <h3>Campaign Register</h3>
+          <ul id="campaign-list" class="admin-list"></ul>
+        </section>
+        <section class="it-card">
+          <h3>Campaign Responses</h3>
+          <ul id="response-list" class="admin-list"></ul>
+        </section>
+      </section>
+    </main>
+  </div>
+  <script src="./build-config.js"></script><script src="app.js"></script>
+</body>
+</html>

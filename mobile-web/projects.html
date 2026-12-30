@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#0b1e3b" />
+  <title>Projects</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body data-page="projects">
+  <div class="app-shell" id="app-shell">
+    <header class="topbar"><img src="./pics/IMG-20220902-WA0001.jpg" alt="Company Logo" width="95"><h1></h1><div><button id="theme-toggle" class="btn">Dark Mode</button><button class="btn btn-primary" onclick="logout()">Log-Out</button><span id="active-user"></span></div></header>
+    <nav class="top-menu">
+      <button class="menu-btn" onclick="window.location.href='dashboard.html'">Dashboard</button>
+      <button class="menu-btn" onclick="window.location.href='marketing.html'">Marketing & Analysis</button>
+      <button class="menu-btn" onclick="window.location.href='advertising.html'">Advertising</button>
+      <button class="menu-btn" onclick="window.location.href='socialmedia.html'">Social Media</button>
+      <button class="menu-btn" onclick="window.location.href='campaigns.html'">Email & SMS Campaigns</button>
+      <button class="menu-btn" onclick="window.location.href='appointments.html'">Calendar / Appointments</button>
+      <button class="menu-btn" onclick="window.location.href='humanresources.html'">Human Resources</button>
+      <button class="menu-btn" onclick="window.location.href='clients.html'">Clients</button>
+      <button class="menu-btn" onclick="window.location.href='projects.html'">Project Management</button><button class="menu-btn" onclick="window.location.href='product.html'">Product Profit</button>
+      <button class="menu-btn" onclick="window.location.href='employees.html'">Employee Management</button>
+      <button class="menu-btn" onclick="window.location.href='finance.html'">Quotation & Invoice</button>
+      <button class="menu-btn" onclick="window.location.href='settings.html'">Company Settings</button>
+      <button class="menu-btn" onclick="window.location.href='it-control.html'" style="display:none" id="it-menu-btn">IT Control Center</button>
+    </nav>
+    <main class="main">
+      <section id="projects" class="panel active">
+        <h2>Project Delivery Workspace</h2>
+        <div class="dashboard-grid">
+          <section class="it-card">
+            <h3>Project Brief</h3>
+            <form id="project-form" onsubmit="submitProject(event)">
+              <input type="hidden" id="project-edit-id" />
+              <div class="department-form-grid">
+                <label>Project Name<input id="proj-name" required /></label>
+                <label>Owner<input id="proj-owner" required /></label>
+                <label>Client<input id="proj-client-name" /></label>
+                <label>Department<input id="proj-department" placeholder="Design, builds, marketing, ops" /></label>
+                <label>Status<select id="proj-status"><option>Planning</option><option>In Progress</option><option>Review</option><option>Blocked</option><option>Completed</option></select></label>
+                <label>Priority<select id="proj-priority"><option>Low</option><option>Normal</option><option>High</option><option>Critical</option></select></label>
+                <label>Health<select id="proj-health"><option>On Track</option><option>Watch</option><option>At Risk</option></select></label>
+                <label>Progress %<input id="proj-progress" type="number" min="0" max="100" value="0" /></label>
+                <label>Budget<input id="proj-budget" type="number" min="0" step="0.01" value="0" /></label>
+                <label>Start Date<input id="proj-start-date" type="date" /></label>
+                <label>Due Date<input id="proj-due-date" type="date" /></label>
+                <label>Milestone<input id="proj-milestone" placeholder="Next client approval / handover" /></label>
+                <label>Team<input id="proj-team" placeholder="People or units involved" /></label>
+                <label class="department-form-span">Next Step<input id="proj-next-step" placeholder="What needs to happen next" /></label>
+                <label class="department-form-span">Notes<textarea id="proj-notes" rows="4"></textarea></label>
+              </div>
+              <div class="form-actions">
+                <button class="btn" type="submit" id="project-submit" data-default-label="Add Project">Add Project</button>
+                <button type="button" class="btn btn-secondary" onclick="resetInlineEditor('project-form','project-edit-id','project-submit'); document.getElementById('project-form').reset();">Cancel Edit</button>
+              </div>
+            </form>
+          </section>
+          <section class="it-card">
+            <h3>Delivery Radar</h3>
+            <div id="project-risk-list" class="admin-list"></div>
+          </section>
+        </div>
+        <section class="it-card">
+          <h3>Project Status Board</h3>
+          <div id="project-status-board" class="kanban-grid"></div>
+        </section>
+        <section class="it-card">
+          <h3>Project Register</h3>
+          <ul id="project-list" class="admin-list"></ul>
+        </section>
+      </section>
+    </main>
+  </div>
+  <script src="./build-config.js"></script><script src="app.js"></script>
+</body>
+</html>

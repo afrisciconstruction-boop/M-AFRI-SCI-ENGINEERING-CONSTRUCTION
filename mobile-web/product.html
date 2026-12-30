@@ -1,0 +1,346 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#0b1e3b" />
+  <title>Product Profit Calculator</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body data-page="product">
+  <div class="app-shell" id="app-shell">
+    <header class="topbar"><img src="./pics/IMG-20220902-WA0001.jpg" alt="Company Logo" width="95"><h1></h1><div><button id="theme-toggle" class="btn">Dark Mode</button><button class="btn btn-primary" onclick="logout()">Log-Out</button><span id="active-user"></span></div></header>
+    <nav class="top-menu">
+      <button class="menu-btn" onclick="window.location.href='dashboard.html'">Dashboard</button>
+      <button class="menu-btn" onclick="window.location.href='marketing.html'">Marketing & Analysis</button>
+      <button class="menu-btn" onclick="window.location.href='advertising.html'">Advertising</button>
+      <button class="menu-btn" onclick="window.location.href='socialmedia.html'">Social Media</button>
+      <button class="menu-btn" onclick="window.location.href='campaigns.html'">Email & SMS Campaigns</button>
+      <button class="menu-btn" onclick="window.location.href='appointments.html'">Calendar / Appointments</button>
+      <button class="menu-btn" onclick="window.location.href='humanresources.html'">Human Resources</button>
+      <button class="menu-btn" onclick="window.location.href='clients.html'">Clients</button>
+      <button class="menu-btn" onclick="window.location.href='projects.html'">Project Management</button>
+      <button class="menu-btn" onclick="window.location.href='employees.html'">Employee Management</button>
+      <button class="menu-btn" onclick="window.location.href='finance.html'">Quotation & Invoice</button>
+      <button class="menu-btn active" onclick="window.location.href='product.html'">Product Profit</button>
+      <button class="menu-btn" onclick="window.location.href='settings.html'">Company Settings</button>
+      <button class="menu-btn" onclick="window.location.href='it-control.html'" style="display:none" id="it-menu-btn">IT Control Center</button>
+    </nav>
+    <main class="main">
+      <section id="product" class="panel active">
+        <h2>Product Profit Calculator</h2>
+        <div class="dashboard-grid">
+          <section class="it-card">
+            <h3>Enter product profit details</h3>
+            <form id="product-form" onsubmit="calculateProductProfit(event)">
+              <div class="timeline-form-grid">
+                <label>Product Name<input id="product-name" required placeholder="Enter product name" /></label>
+                <label>Description<textarea id="product-description" rows="3" placeholder="Brief product notes"></textarea></label>
+                <label>Unit Price<input id="product-unit-price" type="number" min="0" step="0.01" value="0.00" required /></label>
+                <label>Cost of Material per Unit<input id="product-material-cost" type="number" min="0" step="0.01" value="0.00" required /></label>
+                <label>Additional Cost per Unit<input id="product-other-costs" type="number" min="0" step="0.01" value="0.00" /></label>
+                <label>Quantity to Sell<input id="product-quantity" type="number" min="0" step="1" value="1" required /></label>
+                <label>Status<select id="product-status"><option value="Pending review">Pending review</option><option value="Approved">Approved</option><option value="On hold">On hold</option></select></label>
+                <label>Review Date<input id="product-review-date" type="date" /></label>
+                <label>Linked Project<input id="product-linked-project" placeholder="Project name or code" /></label>
+                <label>Linked Client<input id="product-linked-client" placeholder="Client name" /></label>
+                <label>Linked Invoice/Quote<input id="product-linked-invoice" placeholder="Invoice or quote ref" /></label>
+                <label>Tags<input id="product-tags" placeholder="e.g. launch, bundle, top seller" /></label>
+              </div>
+              <div class="form-actions">
+                <button class="btn btn-primary" type="submit">Calculate Profit</button>
+                <button class="btn btn-success" type="button" onclick="saveProductRecord()">Save record</button>
+                <button type="button" class="btn btn-secondary" onclick="resetProductForm()">New record</button>
+              </div>
+            </form>
+          </section>
+          <section class="it-card">
+            <h3>Profit summary</h3>
+            <div id="profit-summary" class="page-detail-panel">
+              <p id="profit-intro">Fill in the product details and click <strong>Calculate Profit</strong> to see the expected revenue, cost, and profit.</p>
+              <ul style="margin-top:0.8rem;line-height:1.6;">
+                <li><strong>Product:</strong> <span id="profit-name">-</span></li>
+                <li><strong>Total revenue:</strong> <span id="profit-revenue">-</span></li>
+                <li><strong>Total cost:</strong> <span id="profit-cost">-</span></li>
+                <li><strong>Total profit:</strong> <span id="profit-total">-</span></li>
+                <li><strong>Profit per unit:</strong> <span id="profit-per-unit">-</span></li>
+                <li><strong>Gross margin:</strong> <span id="profit-margin">-</span></li>
+              </ul>
+            </div>
+            <div class="page-detail-panel" style="margin-top:1rem;">
+              <strong>Live review</strong>
+              <p id="profit-message" style="margin:0.75rem 0 0;">Keep your product profit records current and review pending items daily.</p>
+            </div>
+          </section>
+          <section class="it-card">
+            <h3>Product profit dashboard</h3>
+            <div class="page-detail-panel">
+              <p><strong>Saved records:</strong> <span id="product-count">0</span></p>
+              <p><strong>Pending review:</strong> <span id="pending-count">0</span></p>
+              <p><strong>Profit pipeline:</strong> <span id="profit-pipeline">$0.00</span></p>
+              <div style="margin-top:1rem;">
+                <strong>Workflow links</strong>
+                <ul style="margin:0.5rem 0 0 1rem; padding-left:1rem;">
+                  <li><a href="projects.html">Project management</a></li>
+                  <li><a href="finance.html">Finance quotes/invoices</a></li>
+                  <li><a href="clients.html">Client records</a></li>
+                  <li><a href="online-store.html">Online store</a></li>
+                </ul>
+              </div>
+            </div>
+          </section>
+        </div>
+        <section class="it-card">
+          <h3>Saved profit records</h3>
+          <div id="product-records-panel" class="page-detail-panel">
+            <div id="product-record-status" style="margin-bottom:1rem;font-size:0.95rem;color:#333;"></div>
+            <div class="record-table-wrap" style="overflow-x:auto;">
+              <table id="product-records-table" class="data-table" style="width:100%;border-collapse:collapse;min-width:700px;">
+                <thead>
+                  <tr>
+                    <th>Product</th>
+                    <th>Profit</th>
+                    <th>Margin</th>
+                    <th>Status</th>
+                    <th>Review date</th>
+                    <th>Updated</th>
+                    <th>Action</th>
+                  </tr>
+                </thead>
+                <tbody id="product-records-body">
+                  <tr><td colspan="7" style="text-align:center;padding:1rem;">No saved profit records yet. Save one to keep the dashboard current.</td></tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </section>
+      </section>
+    </main>
+  </div>
+  <script>
+    function formatCurrency(value) {
+      return new Intl.NumberFormat('en-US', {
+        style: 'currency',
+        currency: 'USD',
+        minimumFractionDigits: 2,
+        maximumFractionDigits: 2
+      }).format(value);
+    }
+
+    function formatDateDisplay(dateString) {
+      if (!dateString) return '-';
+      const date = new Date(dateString);
+      if (Number.isNaN(date.getTime())) return '-';
+      return date.toLocaleDateString('en-US');
+    }
+
+    let currentProductId = null;
+    let productRecords = [];
+    let currentMetrics = null;
+
+    function getProductFormValues() {
+      const quantity = parseInt(document.getElementById('product-quantity').value, 10) || 0;
+      const unitPrice = parseFloat(document.getElementById('product-unit-price').value) || 0;
+      const materialCost = parseFloat(document.getElementById('product-material-cost').value) || 0;
+      const otherCost = parseFloat(document.getElementById('product-other-costs').value) || 0;
+      const unitCost = materialCost + otherCost;
+      const totalRevenue = unitPrice * quantity;
+      const totalCost = unitCost * quantity;
+      const totalProfit = totalRevenue - totalCost;
+      const profitPerUnit = unitPrice - unitCost;
+      const grossMargin = totalRevenue > 0 ? (totalProfit / totalRevenue) * 100 : 0;
+
+      return {
+        product_name: document.getElementById('product-name').value.trim(),
+        description: document.getElementById('product-description').value.trim(),
+        unit_price: unitPrice,
+        material_cost: materialCost,
+        other_costs: otherCost,
+        unit_cost: unitCost,
+        quantity,
+        total_revenue: totalRevenue,
+        total_cost: totalCost,
+        total_profit: totalProfit,
+        profit_per_unit: profitPerUnit,
+        gross_margin: grossMargin,
+        status: document.getElementById('product-status').value,
+        review_date: document.getElementById('product-review-date').value || null,
+        linked_project: document.getElementById('product-linked-project').value.trim(),
+        linked_client: document.getElementById('product-linked-client').value.trim(),
+        linked_invoice: document.getElementById('product-linked-invoice').value.trim(),
+        tags: document.getElementById('product-tags').value.trim(),
+        updated_at: new Date().toISOString(),
+        created_at: currentProductId ? undefined : new Date().toISOString()
+      };
+    }
+
+    function updateProfitSummaryDetails(details = {}) {
+      document.getElementById('profit-name').textContent = details.name || '-';
+      document.getElementById('profit-revenue').textContent = details.revenue || '-';
+      document.getElementById('profit-cost').textContent = details.cost || '-';
+      document.getElementById('profit-total').textContent = details.profit || '-';
+      document.getElementById('profit-per-unit').textContent = details.profitPerUnit || '-';
+      document.getElementById('profit-margin').textContent = details.margin || '-';
+      document.getElementById('profit-intro').textContent = details.message || 'Fill in the product details and click Calculate Profit to see the expected revenue, cost, and profit.';
+      document.getElementById('profit-message').textContent = details.messageDetail || 'Review pending product profit records daily to keep the business view fresh.';
+    }
+
+    async function calculateProductProfit(event) {
+      if (event) event.preventDefault();
+      const values = getProductFormValues();
+
+      if (!values.product_name) {
+        alert('Please enter a product name.');
+        return;
+      }
+      if (values.unit_price < 0 || values.material_cost < 0 || values.other_costs < 0 || values.quantity < 0) {
+        alert('Please enter values that are zero or greater.');
+        return;
+      }
+
+      currentMetrics = values;
+
+      updateProfitSummaryDetails({
+        name: values.product_name,
+        revenue: formatCurrency(values.total_revenue),
+        cost: formatCurrency(values.total_cost),
+        profit: formatCurrency(values.total_profit),
+        profitPerUnit: formatCurrency(values.profit_per_unit),
+        margin: `${values.gross_margin.toFixed(2)} %`,
+        message: values.quantity > 0
+          ? `Profit results for ${values.quantity} unit${values.quantity === 1 ? '' : 's'} of ${values.product_name}.`
+          : 'Enter a quantity greater than zero and click Calculate Profit.',
+        messageDetail: values.quantity > 0
+          ? 'Save the record and keep product profitability current across projects, clients, and invoices.'
+          : 'Review pending items daily and save updated product metrics after each change.'
+      });
+    }
+
+    function resetProductForm() {
+      currentProductId = null;
+      document.getElementById('product-form').reset();
+      document.getElementById('product-status').value = 'Pending review';
+      document.getElementById('product-review-date').value = '';
+      currentMetrics = null;
+      updateProfitSummaryDetails();
+      document.getElementById('product-record-status').textContent = 'Ready to add a new product profit record.';
+    }
+
+    function renderProductDashboard() {
+      const totalRecords = productRecords.length;
+      const pendingCount = productRecords.filter((record) => String(record.status || '').toLowerCase() === 'pending review').length;
+      const rightNowProfit = productRecords.reduce((sum, record) => sum + Number(record.total_profit || 0), 0);
+      document.getElementById('product-count').textContent = totalRecords;
+      document.getElementById('pending-count').textContent = pendingCount;
+      document.getElementById('profit-pipeline').textContent = formatCurrency(rightNowProfit);
+      const overdue = productRecords.filter((record) => {
+        if (!record.review_date) return false;
+        const review = new Date(record.review_date);
+        return !Number.isNaN(review.getTime()) && review < new Date();
+      }).length;
+      document.getElementById('product-record-status').textContent = overdue
+        ? `${overdue} record${overdue === 1 ? '' : 's'} need review based on review dates.`
+        : 'No overdue reviews today. Keep product data refreshed.';
+    }
+
+    function renderProductRecords() {
+      const tbody = document.getElementById('product-records-body');
+      tbody.innerHTML = '';
+
+      if (!productRecords.length) {
+        tbody.innerHTML = '<tr><td colspan="7" style="text-align:center;padding:1rem;">No saved profit records yet. Save one to keep the dashboard current.</td></tr>';
+        return;
+      }
+
+      productRecords.forEach((record) => {
+        const row = document.createElement('tr');
+        row.innerHTML = `
+          <td>${escapeHtml(record.product_name || 'Untitled')}</td>
+          <td>${formatCurrency(Number(record.total_profit || 0))}</td>
+          <td>${Number(record.gross_margin || 0).toFixed(1)}%</td>
+          <td>${escapeHtml(record.status || 'Pending review')}</td>
+          <td>${formatDateDisplay(record.review_date)}</td>
+          <td>${formatDateDisplay(record.updated_at)}</td>
+          <td><button type="button" class="btn btn-secondary" onclick="event.stopPropagation(); selectProductRecord(${record.id})">Edit</button> <button type="button" class="btn btn-danger" onclick="event.stopPropagation(); deleteProductRecord(${record.id})">Delete</button></td>
+        `;
+        row.addEventListener('click', () => selectProductRecord(record.id));
+        tbody.appendChild(row);
+      });
+    }
+
+    async function loadProductRecords() {
+      productRecords = await apiGet('product_profits') || [];
+      renderProductRecords();
+      renderProductDashboard();
+    }
+
+    async function saveProductRecord() {
+      if (!currentMetrics) {
+        await calculateProductProfit();
+      }
+      const payload = getProductFormValues();
+      if (!payload.product_name) {
+        alert('Please enter a product name before saving.');
+        return;
+      }
+      if (payload.quantity <= 0) {
+        alert('Please enter a quantity greater than zero before saving.');
+        return;
+      }
+
+      const response = currentProductId
+        ? await apiPut('product_profits', currentProductId, payload)
+        : await apiPost('product_profits', payload);
+
+      if (!response) return;
+      currentProductId = response.id;
+      await loadProductRecords();
+      document.getElementById('product-record-status').textContent = `Record saved for ${response.product_name}.`;    }
+
+    function selectProductRecord(id) {
+      const record = productRecords.find((item) => Number(item.id) === Number(id));
+      if (!record) return;
+      currentProductId = record.id;
+      document.getElementById('product-name').value = record.product_name || '';
+      document.getElementById('product-description').value = record.description || '';
+      document.getElementById('product-unit-price').value = Number(record.unit_price || 0).toFixed(2);
+      document.getElementById('product-material-cost').value = Number(record.material_cost || 0).toFixed(2);
+      document.getElementById('product-other-costs').value = Number(record.other_costs || 0).toFixed(2);
+      document.getElementById('product-quantity').value = Number(record.quantity || 0);
+      document.getElementById('product-status').value = record.status || 'Pending review';
+      document.getElementById('product-review-date').value = record.review_date || '';
+      document.getElementById('product-linked-project').value = record.linked_project || '';
+      document.getElementById('product-linked-client').value = record.linked_client || '';
+      document.getElementById('product-linked-invoice').value = record.linked_invoice || '';
+      document.getElementById('product-tags').value = record.tags || '';
+      currentMetrics = record;
+      updateProfitSummaryDetails({
+        name: record.product_name,
+        revenue: formatCurrency(Number(record.total_revenue || 0)),
+        cost: formatCurrency(Number(record.total_cost || 0)),
+        profit: formatCurrency(Number(record.total_profit || 0)),
+        profitPerUnit: formatCurrency(Number(record.profit_per_unit || 0)),
+        margin: `${Number(record.gross_margin || 0).toFixed(2)} %`,
+        message: `Editing saved product profit record for ${record.product_name}.`,
+        messageDetail: 'Save changes to keep this business record current.'
+      });
+      document.getElementById('product-record-status').textContent = `Loaded saved record from ${formatDateDisplay(record.updated_at)}.`;
+    }
+
+    async function deleteProductRecord(id) {
+      if (!window.confirm('Delete this product profit record?')) return;
+      const result = await apiDelete('product_profits', id);
+      if (!result) return;
+      if (Number(currentProductId) === Number(id)) resetProductForm();
+      await loadProductRecords();
+      document.getElementById('product-record-status').textContent = 'Deleted the product profit record.';
+    }
+
+    document.addEventListener('DOMContentLoaded', async () => {
+      resetProductForm();
+      await loadProductRecords();
+    });
+  </script>
+  <script src="./build-config.js"></script><script src="app.js"></script>
+</body>
+</html>

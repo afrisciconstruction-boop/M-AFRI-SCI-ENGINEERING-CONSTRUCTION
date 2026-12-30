@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#0b1e3b" />
+  <title>Appointments</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body data-page="appointments">
+  <div class="app-shell" id="app-shell">
+    <header class="topbar">
+      <img src="./pics/IMG-20220902-WA0001.jpg" alt="Company Logo" width="95"><h1></h1>
+      <div><button id="theme-toggle" class="btn">Dark Mode</button><button class="btn btn-primary" onclick="logout()">Log-Out</button><span id="active-user"></span></div>
+    </header>
+    <nav class="top-menu">
+      <button class="menu-btn" onclick="window.location.href='dashboard.html'">Dashboard</button>
+      <button class="menu-btn" onclick="window.location.href='marketing.html'">Marketing & Analysis</button>
+      <button class="menu-btn" onclick="window.location.href='advertising.html'">Advertising</button>
+      <button class="menu-btn" onclick="window.location.href='socialmedia.html'">Social Media</button>
+      <button class="menu-btn" onclick="window.location.href='campaigns.html'">Email & SMS Campaigns</button>
+      <button class="menu-btn" onclick="window.location.href='appointments.html'">Calendar / Appointments</button>
+      <button class="menu-btn" onclick="window.location.href='humanresources.html'">Human Resources</button>
+      <button class="menu-btn" onclick="window.location.href='clients.html'">Clients</button>
+      <button class="menu-btn" onclick="window.location.href='projects.html'">Project Management</button><button class="menu-btn" onclick="window.location.href='product.html'">Product Profit</button>
+      <button class="menu-btn" onclick="window.location.href='employees.html'">Employee Management</button>
+      <button class="menu-btn" onclick="window.location.href='finance.html'">Quotation & Invoice</button>
+      <button class="menu-btn" onclick="window.location.href='settings.html'">Company Settings</button>
+      <button class="menu-btn" onclick="window.location.href='it-control.html'" style="display:none" id="it-menu-btn">IT Control Center</button>
+    </nav>
+    <main class="main">
+      <section id="appointments" class="panel active">
+        <h2>Professional Diary And Work Planner</h2>
+        <div class="cards dashboard-cards">
+          <div class="card"><strong id="diary-total-upcoming">0</strong><span>Upcoming items</span></div>
+          <div class="card"><strong id="diary-high-priority">0</strong><span>High priority</span></div>
+          <div class="card"><strong id="diary-client-linked">0</strong><span>Client linked</span></div>
+          <div class="card"><strong id="diary-complete-rate">0%</strong><span>Completion rate</span></div>
+        </div>
+        <div class="dashboard-grid">
+          <section class="it-card">
+            <h3>Diary Entry</h3>
+            <form id="appointment-form" onsubmit="submitAppointment(event)">
+              <input type="hidden" id="appointment-edit-id" />
+              <div class="department-form-grid">
+                <label>Title<input id="appt-title" required /></label>
+                <label>Board<select id="appt-board"><option>Operations</option><option>Sales</option><option>Marketing</option><option>Client Success</option><option>Personal</option></select></label>
+                <label>Owner<input id="appt-owner" placeholder="Assigned person" /></label>
+                <label>Type<select id="appt-type"><option>Meeting</option><option>Site Visit</option><option>Call</option><option>Task Block</option><option>Review</option></select></label>
+                <label>Status<select id="appt-status"><option>Scheduled</option><option>In Progress</option><option>Done</option><option>Blocked</option><option>Cancelled</option></select></label>
+                <label>Priority<select id="appt-priority"><option>Low</option><option>Normal</option><option>High</option><option>Urgent</option></select></label>
+                <label>Date<input id="appt-date" type="date" required /></label>
+                <label>Start Time<input id="appt-time" type="time" required /></label>
+                <label>End Time<input id="appt-end-time" type="time" /></label>
+                <label>Location<input id="appt-location" placeholder="Office, Teams, client site" /></label>
+                <label>Linked Client<input id="appt-client" placeholder="Client or account name" /></label>
+                <label>Linked Project<input id="appt-project" placeholder="Project or campaign" /></label>
+                <label>Reminder<select id="appt-reminder"><option>None</option><option>15 min</option><option>30 min</option><option>1 hour</option><option>1 day</option></select></label>
+                <label>Participants<input id="appt-participants" placeholder="Emails or names" /></label>
+                <label class="department-form-span">Description<textarea id="appt-description" rows="4"></textarea></label>
+              </div>
+              <div class="form-actions">
+                <button class="btn" type="submit" id="appointment-submit" data-default-label="Add Appointment">Add Appointment</button>
+                <button type="button" class="btn btn-secondary" onclick="resetInlineEditor('appointment-form','appointment-edit-id','appointment-submit'); document.getElementById('appointment-form').reset();">Cancel Edit</button>
+              </div>
+            </form>
+          </section>
+          <section class="it-card">
+            <h3>Week Focus</h3>
+            <div id="appointment-upcoming-list" class="admin-list"></div>
+          </section>
+        </div>
+        <section class="it-card">
+          <h3>Diary Boards</h3>
+          <div id="appointment-board-columns" class="kanban-grid"></div>
+        </section>
+        <section class="it-card">
+          <h3>Full Diary Register</h3>
+          <ul id="appointment-list" class="admin-list"></ul>
+        </section>
+      </section>
+    </main>
+  </div>
+  <script src="./build-config.js"></script><script src="app.js"></script>
+</body>
+</html>

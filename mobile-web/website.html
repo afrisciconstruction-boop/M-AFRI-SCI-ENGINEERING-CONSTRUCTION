@@ -1,0 +1,337 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#2f59c7" />
+  <title>M AFRI SCI ENGINEERING & CONSTRUCTION</title>
+  <script src="./build-config.js"></script>
+  <style>
+    :root { --bg:#f2f5f9; --surface:rgba(255,255,255,.94); --panel:#ffffff; --primary:#173b64; --accent:#5b8fc9; --text:#15263b; --muted:#64748b; --line:rgba(145,166,190,.28); }
+    [data-theme='dark'] { --bg:#0b1525; --surface:rgba(19,34,56,.94); --panel:#132238; --primary:#8bb8ed; --accent:#5b8fc9; --text:#e6edf6; --muted:#a4b3c7; --line:rgba(148,163,184,.24); }
+    [data-theme='blueprint'] { --bg:#081a2c; --surface:rgba(10,31,52,.86); --panel:#0e2a44; --primary:#2eb4ff; --accent:#7cf7de; --text:#e6f7ff; --muted:#98c1db; --line:rgba(152,193,219,.2); }
+    [data-theme='sunrise'] { --bg:#fff2e8; --surface:rgba(255,252,247,.94); --panel:#fffdf9; --primary:#d95d39; --accent:#f6b73c; --text:#3a2417; --muted:#88695d; --line:rgba(217,93,57,.18); }
+    [data-theme='steel'] { --bg:#eef2f7; --surface:rgba(248,250,252,.94); --panel:#ffffff; --primary:#45556c; --accent:#f59e0b; --text:#1f2937; --muted:#66758b; --line:rgba(69,85,108,.16); }
+    [data-theme='forest'] { --bg:#edf6f1; --surface:rgba(248,253,250,.94); --panel:#ffffff; --primary:#1f5f4a; --accent:#76b041; --text:#173127; --muted:#55756a; --line:rgba(31,95,74,.16); }
+    [data-theme='sandstone'] { --bg:#fbf3ea; --surface:rgba(255,250,245,.95); --panel:#ffffff; --primary:#b86a35; --accent:#6b7a3f; --text:#3c2618; --muted:#7f6758; --line:rgba(184,106,53,.16); }
+    [data-theme='signal'] { --bg:#fff3f2; --surface:rgba(255,251,251,.95); --panel:#ffffff; --primary:#b91c1c; --accent:#1d4ed8; --text:#331414; --muted:#7a5a5a; --line:rgba(185,28,28,.14); }
+    * { box-sizing:border-box; }
+    body {
+      margin:0;
+      font-family:Inter,system-ui,sans-serif;
+      color:var(--text);
+      background:
+        radial-gradient(circle at 10% 10%, rgba(255,255,255,.48), transparent 24%),
+        linear-gradient(135deg, var(--bg), #ffffff);
+      min-height:100vh;
+    }
+    .site-shell {
+      width:min(1220px, calc(100% - 2rem));
+      margin:0 auto;
+      padding:1rem 0 2.2rem;
+    }
+    .site-topbar {
+      display:flex;
+      justify-content:space-between;
+      align-items:center;
+      gap:1rem;
+      padding:1rem 0;
+    }
+    .brand { font-weight:900; letter-spacing:.08em; text-transform:uppercase; }
+    .contact { color:var(--muted); font-size:.95rem; text-align:right; }
+    .hero {
+      display:grid;
+      grid-template-columns:1.05fr .95fr;
+      gap:1.2rem;
+      align-items:stretch;
+      margin-top:1rem;
+    }
+    .panel {
+      background:var(--surface);
+      border:1px solid var(--line);
+      border-radius:28px;
+      padding:1.45rem;
+      backdrop-filter:blur(10px);
+      box-shadow:0 18px 42px rgba(11,26,49,.12);
+    }
+    .eyebrow {
+      display:inline-block;
+      font-size:.8rem;
+      text-transform:uppercase;
+      letter-spacing:.18em;
+      color:var(--accent);
+      margin-bottom:.7rem;
+      font-weight:800;
+    }
+    h1 { margin:.1rem 0 .8rem; font-size:clamp(2.2rem, 4vw, 4.5rem); line-height:.94; }
+    h2 { margin-top:0; }
+    .tagline { font-size:1.08rem; color:var(--muted); line-height:1.6; max-width:56ch; }
+    .cta-row { display:flex; gap:.75rem; flex-wrap:wrap; margin-top:1rem; }
+    .cta, .cta-secondary {
+      display:inline-block;
+      text-decoration:none;
+      font-weight:800;
+      padding:.92rem 1.18rem;
+      border-radius:999px;
+    }
+    .cta { background:linear-gradient(120deg,var(--accent),var(--primary)); color:#fff; }
+    .cta-secondary { background:transparent; color:var(--primary); border:1px solid var(--line); }
+    .hero-media img, .hero-media video {
+      width:100%;
+      height:100%;
+      min-height:350px;
+      object-fit:cover;
+      border-radius:18px;
+      display:block;
+      background:#0f172a;
+    }
+    .stats-strip {
+      display:grid;
+      grid-template-columns:repeat(auto-fit,minmax(160px,1fr));
+      gap:.8rem;
+      margin-top:1.1rem;
+    }
+    .stat-card {
+      padding:1rem;
+      border-radius:18px;
+      background:var(--panel);
+      border:1px solid var(--line);
+    }
+    .stat-card strong { display:block; font-size:1.55rem; color:var(--primary); }
+    .stat-card span, .stat-card small { display:block; color:var(--muted); margin-top:.2rem; }
+    .content-grid { display:grid; grid-template-columns:1.1fr .9fr; gap:1.2rem; margin-top:1.2rem; }
+    .service-grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(220px,1fr)); gap:.8rem; margin-top:1rem; }
+    .service-card {
+      padding:1rem;
+      border-radius:18px;
+      background:var(--panel);
+      border:1px solid var(--line);
+    }
+    .service-card strong { display:block; margin-bottom:.25rem; }
+    .service-card small { color:var(--primary); font-weight:700; }
+    .service-list { display:grid; gap:.65rem; margin:1rem 0 0; padding:0; list-style:none; }
+    .service-list li { padding:.85rem 1rem; border-radius:16px; background:var(--panel); border:1px solid var(--line); }
+    .testimonial-grid { display:grid; gap:.75rem; margin-top:1rem; }
+    .testimonial-card { padding:1rem; border-radius:18px; background:var(--panel); border:1px solid var(--line); }
+    .testimonial-card blockquote { margin:0 0 .7rem; color:var(--text); line-height:1.55; }
+    .testimonial-card strong { display:block; }
+    .published-blocks { display:grid; gap:.75rem; margin-top:1rem; }
+    .published-block { padding:.95rem 1rem; border-radius:16px; background:var(--panel); border:1px solid var(--line); }
+    .state { margin-top:16vh; text-align:center; color:var(--muted); }
+    .site-shell[data-template='mega-contractor'] .hero { grid-template-columns:1fr; }
+    .site-shell[data-template='industrial-firm'] .panel { border-radius:20px; }
+    .site-shell[data-template='engineering-consultancy'] .hero .panel:first-child { background:linear-gradient(135deg, rgba(47,89,199,.08), var(--surface)); }
+    @media (max-width: 900px) {
+      .hero, .content-grid { grid-template-columns:1fr; }
+      .contact { text-align:left; }
+      .site-topbar { flex-direction:column; align-items:flex-start; }
+    }
+  </style>
+</head>
+<body data-theme="light">
+  <div class="site-shell" id="website-shell" data-template="project-showcase" hidden>
+    <header class="site-topbar">
+      <div>
+        <div class="eyebrow" id="website-hero-label">Construction and engineering</div>
+        <div class="brand" id="brand-name">M AFRI SCI ENGINEERING & CONSTRUCTION</div>
+      </div>
+      <div class="contact">
+        <div id="company-phone"></div>
+        <div id="company-email"></div>
+      </div>
+    </header>
+
+    <section class="hero">
+      <div class="panel">
+        <h1 id="website-title">M AFRI SCI ENGINEERING & CONSTRUCTION</h1>
+        <p class="tagline" id="website-tagline"></p>
+        <div class="cta-row">
+          <a class="cta" id="website-cta" href="#contact">Request a consultation</a>
+          <a class="cta-secondary" id="website-secondary-cta" href="#services">View capabilities</a>
+        </div>
+        <div class="stats-strip" id="website-stats"></div>
+      </div>
+      <div class="panel hero-media" id="website-media-panel"></div>
+    </section>
+
+    <section class="content-grid">
+      <article class="panel">
+        <h2 id="industry-focus">Construction and engineering operations</h2>
+        <p class="tagline" id="website-about"></p>
+        <div class="service-grid" id="website-service-cards"></div>
+      </article>
+      <aside class="panel" id="contact">
+        <h2 id="services">Capabilities</h2>
+        <ul class="service-list" id="website-services"></ul>
+        <div class="published-blocks" id="website-blocks"></div>
+      </aside>
+    </section>
+
+    <section class="panel">
+      <h2>Client Confidence</h2>
+      <div class="testimonial-grid" id="website-testimonials"></div>
+    </section>
+  </div>
+
+  <div class="state" id="website-state">Loading company website...</div>
+
+  <script>
+    const APP_CONFIG = window.__APP_CONFIG__ || {};
+    const THEME_META_COLORS = {
+      light: '#102744',
+      dark: '#0b1525'
+    };
+
+    function normalizeApiRoot(value) {
+      const trimmed = String(value || '').trim();
+      if (!trimmed) return '';
+      const withoutTrailingSlash = trimmed.replace(/\/$/, '');
+      return withoutTrailingSlash.endsWith('/api') ? withoutTrailingSlash : `${withoutTrailingSlash}/api`;
+    }
+
+    function getApiRoot() {
+      const configured = normalizeApiRoot(APP_CONFIG.apiRoot || window.localStorage.getItem('apiRoot'));
+      if (configured) return configured;
+      if (window.location.protocol === 'file:' || window.location.protocol === 'capacitor:') return '';
+      return normalizeApiRoot(`${window.location.origin}/api`);
+    }
+
+    function mediaKind(url) {
+      return /\.(mp4|webm|ogg|mov)($|\?)/i.test(String(url || '')) ? 'video' : 'image';
+    }
+
+    function renderMedia(container, url) {
+      container.innerHTML = '';
+      if (!url) {
+        container.innerHTML = '<div class="state" style="margin:0; text-align:left;">Add a hero image or MP4 from the IT Control Center.</div>';
+        return;
+      }
+      if (mediaKind(url) === 'video') {
+        const video = document.createElement('video');
+        video.src = url;
+        video.controls = true;
+        video.playsInline = true;
+        video.preload = 'metadata';
+        container.appendChild(video);
+        return;
+      }
+      const img = document.createElement('img');
+      img.src = url;
+      img.alt = 'Company website hero media';
+      container.appendChild(img);
+    }
+
+    function renderBlocks(container, blocks = []) {
+      container.innerHTML = '';
+      blocks.forEach((block) => {
+        const item = document.createElement('div');
+        item.className = 'published-block';
+        if (block.type === 'file') {
+          item.innerHTML = `<a href="${block.value}" target="_blank" rel="noopener">Open document</a>`;
+        } else if (block.type === 'media') {
+          item.textContent = `Media asset: ${block.value}`;
+        } else {
+          item.textContent = block.value;
+        }
+        container.appendChild(item);
+      });
+    }
+
+    async function loadWebsite() {
+      const apiRoot = getApiRoot();
+      if (!apiRoot) {
+        document.getElementById('website-state').innerText = 'A reachable API URL is required to load the company website.';
+        return;
+      }
+
+      try {
+        const res = await fetch(`${apiRoot}/public/website`);
+        if (!res.ok) throw new Error('Failed to load website');
+        const data = await res.json();
+        const state = document.getElementById('website-state');
+        if (!data.enabled) {
+          state.innerText = 'The company website is currently disabled in the IT Control Center.';
+          return;
+        }
+
+        const theme = data.theme === 'dark' ? 'dark' : 'light';
+        document.body.setAttribute('data-theme', theme);
+        document.querySelector('meta[name="theme-color"]')?.setAttribute('content', THEME_META_COLORS[theme] || '#102744');
+        const shell = document.getElementById('website-shell');
+        shell.dataset.template = data.template || 'project-showcase';
+
+        document.getElementById('brand-name').innerText = data.company?.name || 'M AFRI SCI ENGINEERING & CONSTRUCTION';
+        document.getElementById('company-phone').innerText = data.company?.phone || '';
+        document.getElementById('company-email').innerText = data.company?.email || '';
+        document.getElementById('website-hero-label').innerText = data.website?.hero_label || 'Construction and engineering';
+        document.getElementById('website-title').innerText = data.website?.title || 'M AFRI SCI ENGINEERING & CONSTRUCTION';
+        document.getElementById('website-tagline').innerText = data.website?.tagline || '';
+        document.getElementById('website-about').innerText = data.website?.about || '';
+        document.getElementById('industry-focus').innerText = data.industry_focus || 'Construction and engineering operations';
+
+        const primaryCta = document.getElementById('website-cta');
+        primaryCta.innerText = data.website?.cta || 'Request a consultation';
+        primaryCta.href = data.website?.primary_action_url || '#contact';
+
+        const secondaryCta = document.getElementById('website-secondary-cta');
+        secondaryCta.innerText = data.website?.secondary_action_text || 'View capabilities';
+        secondaryCta.href = data.website?.secondary_action_url || '#services';
+
+        const stats = document.getElementById('website-stats');
+        stats.innerHTML = '';
+        (data.website?.stats || []).forEach((item) => {
+          const card = document.createElement('div');
+          card.className = 'stat-card';
+          card.innerHTML = `<strong>${item.value || ''}</strong><span>${item.label || ''}</span><small>${item.detail || ''}</small>`;
+          stats.appendChild(card);
+        });
+
+        const serviceCards = document.getElementById('website-service-cards');
+        serviceCards.innerHTML = '';
+        (data.website?.services || []).forEach((item) => {
+          const card = document.createElement('article');
+          card.className = 'service-card';
+          card.innerHTML = `<small>${item.meta || ''}</small><strong>${item.title || ''}</strong><div>${item.description || ''}</div>`;
+          serviceCards.appendChild(card);
+        });
+
+        const services = document.getElementById('website-services');
+        services.innerHTML = '';
+        (data.website?.sections || []).forEach((section) => {
+          const li = document.createElement('li');
+          li.innerHTML = section.asset_url
+            ? `<strong>${section.title}</strong><div><a href="${section.asset_url}" target="_blank" rel="noopener">Open asset</a></div>`
+            : `<strong>${section.title}</strong>`;
+          services.appendChild(li);
+        });
+
+        const testimonials = document.getElementById('website-testimonials');
+        testimonials.innerHTML = '';
+        (data.website?.testimonials || []).forEach((item) => {
+          const card = document.createElement('article');
+          card.className = 'testimonial-card';
+          card.innerHTML = `<blockquote>${item.quote || ''}</blockquote><strong>${item.author || ''}</strong><div>${item.role || ''}</div>`;
+          testimonials.appendChild(card);
+        });
+
+        renderBlocks(document.getElementById('website-blocks'), data.website?.blocks || []);
+        renderMedia(document.getElementById('website-media-panel'), data.website?.media_url || '');
+
+        if (data.background_url && mediaKind(data.background_url) === 'image') {
+          document.body.style.backgroundImage = `linear-gradient(rgba(9, 16, 31, 0.2), rgba(9, 16, 31, 0.08)), url("${data.background_url}")`;
+          document.body.style.backgroundSize = 'cover';
+          document.body.style.backgroundPosition = 'center';
+          document.body.style.backgroundAttachment = 'fixed';
+        }
+
+        shell.hidden = false;
+        state.hidden = true;
+      } catch (error) {
+        document.getElementById('website-state').innerText = error.message || 'Failed to load the company website.';
+      }
+    }
+
+    loadWebsite();
+  </script>
+</body>
+</html>

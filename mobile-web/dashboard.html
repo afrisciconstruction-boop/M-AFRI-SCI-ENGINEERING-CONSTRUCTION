@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#0b1e3b" />
+  <title>M AFRI SCI ENGINEERING & CONSTRUCTION - Dashboard</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body data-page="dashboard">
+  <div class="app-shell" id="app-shell">
+    <header class="topbar">
+      <img src="./pics/IMG-20220902-WA0001.jpg" alt="Company Logo" width="95px"><h1></h1>
+      <div><button id="theme-toggle" class="btn">Dark Mode</button><button class="btn btn-primary" onclick="logout()">Log-Out</button><span id="active-user"></span></div>
+    </header>
+    <nav class="top-menu">
+      <button class="menu-btn" onclick="window.location.href='login.html'">Login</button>
+      <button class="menu-btn" onclick="window.location.href='dashboard.html'">Dashboard</button>
+      <button class="menu-btn" onclick="window.location.href='marketing.html'">Marketing & Analysis</button>
+      <button class="menu-btn" onclick="window.location.href='advertising.html'">Advertising</button>
+      <button class="menu-btn" onclick="window.location.href='socialmedia.html'">Social Media</button>
+      <button class="menu-btn" onclick="window.location.href='campaigns.html'">Email & SMS Campaigns</button>
+      <button class="menu-btn" onclick="window.location.href='appointments.html'">Calendar / Appointments</button>
+      <button class="menu-btn" onclick="window.location.href='humanresources.html'">Human Resources</button>
+      <button class="menu-btn" onclick="window.location.href='clients.html'">Clients</button>
+      <button class="menu-btn" onclick="window.location.href='projects.html'">Project Management</button><button class="menu-btn" onclick="window.location.href='product.html'">Product Profit</button>
+      <button class="menu-btn" onclick="window.location.href='employees.html'">Employee Management</button>
+      <button class="menu-btn" onclick="window.location.href='finance.html'">Quotation & Invoice</button>
+      <button class="menu-btn" onclick="window.location.href='settings.html'">Company Settings</button>
+      <button class="menu-btn" onclick="window.location.href='it-control.html'" style="display:none" id="it-menu-btn">IT Control Center</button>
+    </nav>
+    <main class="main">
+      <section id="dashboard" class="panel active">
+        <h2>Construction And Engineering Mega Dashboard</h2>
+        <div class="cards"><div class="card" id="card-users">Users: 0</div><div class="card" id="card-projects">Projects: 0</div><div class="card" id="card-sales">Sales: $0</div></div>
+        <p>Quick analytics, site operations, quoting momentum, workforce visibility, and delivery alerts.</p>
+        <div class="dashboard-grid">
+          <section class="it-card">
+            <h3>Construction Operations</h3>
+            <div class="operations-metrics" id="construction-metrics"></div>
+          </section>
+          <section class="it-card">
+            <h3>Business Units</h3>
+            <div class="admin-list" id="business-unit-list"></div>
+          </section>
+        </div>
+        <div class="chart-area"><canvas id="sales-chart" width="600" height="280"></canvas></div>
+        <div class="chart-area"><h3>Trend Analysis</h3><canvas id="trend-chart" width="600" height="280"></canvas></div>
+        <div class="alerts" id="dashboard-alerts"></div>
+      </section>
+    </main>
+  </div>
+  <script src="./build-config.js"></script><script src="app.js"></script>
+</body>
+</html>

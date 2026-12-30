@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#0b1e3b" />
+  <title>Online Store</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body data-page="online-store">
+  <div class="app-shell" id="app-shell">
+    <header class="topbar">
+      <img src="./pics/IMG-20220902-WA0001.jpg" alt="Company Logo" width="95px">
+      <h1></h1>
+      <div><button id="theme-toggle" class="btn">Dark Mode</button><button class="btn btn-primary" onclick="logout()">Log-Out</button><span id="active-user"></span></div>
+    </header>
+    <nav class="top-menu">
+      <button class="menu-btn" onclick="window.location.href='dashboard.html'">Dashboard</button>
+      <button class="menu-btn" onclick="window.location.href='marketing.html'">Marketing & Analysis</button>
+      <button class="menu-btn" onclick="window.location.href='advertising.html'">Advertising</button>
+      <button class="menu-btn" onclick="window.location.href='socialmedia.html'">Social Media</button>
+      <button class="menu-btn" onclick="window.location.href='campaigns.html'">Email & SMS Campaigns</button>
+      <button class="menu-btn" onclick="window.location.href='appointments.html'">Calendar / Appointments</button>
+      <button class="menu-btn" onclick="window.location.href='humanresources.html'">Human Resources</button>
+      <button class="menu-btn" onclick="window.location.href='employees.html'">Employee Management</button>
+      <button class="menu-btn" onclick="window.location.href='clients.html'">Clients</button>
+      <button class="menu-btn" onclick="window.location.href='projects.html'">Project Management</button><button class="menu-btn" onclick="window.location.href='product.html'">Product Profit</button>
+      <button class="menu-btn" onclick="window.location.href='finance.html'">Quotation & Invoice</button>
+      <button class="menu-btn" onclick="window.location.href='settings.html'">Company Settings</button>
+      <button class="menu-btn" onclick="window.location.href='it-control.html'" style="display:none" id="it-menu-btn">IT Control Center</button>
+    </nav>
+    <main class="main">
+      <section id="online-store" class="panel active">
+        <section class="storefront-hero">
+          <div class="storefront-hero-copy">
+            <span class="storefront-kicker">Digital Catalog</span>
+            <h2>Online Store</h2>
+            <p class="storefront-lead">Present products and services with sharper visuals, clearer pricing, and a more confident buying journey.</p>
+            <div class="storefront-hero-actions">
+              <button class="btn" type="button" onclick="document.getElementById('online-store-form')?.scrollIntoView({ behavior: 'smooth', block: 'start' });">Add New Listing</button>
+              <button class="btn btn-secondary" type="button" onclick="document.getElementById('online-store-list')?.scrollIntoView({ behavior: 'smooth', block: 'start' });">Browse Catalog</button>
+            </div>
+          </div>
+          <div class="storefront-hero-panel">
+            <div class="storefront-hero-badge">Storefront Ready</div>
+            <div class="storefront-hero-stat">
+              <strong id="store-hero-count">0</strong>
+              <span>Live offers ready for customers</span>
+            </div>
+            <p>Use featured listings, stronger descriptions, and clean category labels to make each offer feel deliberate and premium.</p>
+          </div>
+        </section>
+
+        <div class="storefront-layout">
+          <section class="it-card storefront-form-shell">
+            <div class="store-section-heading">
+              <div>
+                <span class="store-section-eyebrow">Catalog Editor</span>
+                <h3>Publish A Product Or Service</h3>
+              </div>
+              <p>Build a polished listing with pricing, media, and a direct action link.</p>
+            </div>
+            <form id="online-store-form" onsubmit="submitOnlineStoreItem(event)" class="storefront-form">
+              <input type="hidden" id="store-item-edit-id" />
+              <div class="storefront-form-grid">
+                <label>Type
+                  <select id="store-item-type">
+                    <option value="product">Product</option>
+                    <option value="service">Service</option>
+                  </select>
+                </label>
+                <label>Title<input id="store-item-title" required placeholder="Premium roof truss package" /></label>
+                <label>Category<input id="store-item-category" placeholder="Building materials, design, consulting" /></label>
+                <label>Price<input id="store-item-price" type="number" min="0" step="0.01" required /></label>
+                <label>Currency<input id="store-item-currency" value="USD" maxlength="8" /></label>
+                <label>Unit Label<input id="store-item-unit-label" placeholder="Per item, per hour, per project" /></label>
+                <label>Status
+                  <select id="store-item-status">
+                    <option>Draft</option>
+                    <option selected>Published</option>
+                    <option>Archived</option>
+                  </select>
+                </label>
+                <label>Image URL<input id="store-item-image-url" type="url" placeholder="https://example.com/image.jpg" /></label>
+                <label>Upload Picture<input id="store-item-image-file" type="file" accept="image/*" /></label>
+                <label class="storefront-form-span">Description<textarea id="store-item-description" rows="4" placeholder="Describe what customers are buying, what makes it valuable, and why they should act now."></textarea></label>
+                <p class="storefront-form-span store-upload-help">Choose an image file to upload directly, or paste an external image URL if you already host the picture somewhere else.</p>
+                <label>Contact / Order Link<input id="store-item-contact-link" type="url" placeholder="https://example.com/contact" /></label>
+                <label class="checkbox-inline storefront-feature-toggle"><input id="store-item-featured" type="checkbox" /> Feature this listing</label>
+              </div>
+              <div class="form-actions">
+                <button class="btn" type="submit" id="online-store-submit" data-default-label="Publish Listing">Publish Listing</button>
+                <button type="button" class="btn btn-secondary" onclick="resetInlineEditor('online-store-form','store-item-edit-id','online-store-submit'); document.getElementById('online-store-form').reset(); document.getElementById('store-item-status').value='Published'; document.getElementById('store-item-currency').value='USD';">Cancel Edit</button>
+              </div>
+            </form>
+          </section>
+
+          <section class="storefront-aside">
+            <section class="it-card">
+              <div class="store-section-heading">
+                <div>
+                  <span class="store-section-eyebrow">Performance</span>
+                  <h3>Store Summary</h3>
+                </div>
+              </div>
+              <div class="operations-metrics" id="store-metrics"></div>
+            </section>
+            <section class="it-card">
+              <div class="store-section-heading">
+                <div>
+                  <span class="store-section-eyebrow">Momentum</span>
+                  <h3>Recently Updated</h3>
+                </div>
+              </div>
+              <div class="admin-list" id="store-priority-list"></div>
+            </section>
+          </section>
+        </div>
+
+        <section class="storefront-catalog-shell">
+          <section class="it-card storefront-catalog-card">
+            <div class="store-section-heading">
+              <div>
+                <span class="store-section-eyebrow">Catalog</span>
+                <h3>Listings</h3>
+              </div>
+              <p>Professionally presented offers with cleaner browsing and stronger emphasis on featured items.</p>
+            </div>
+            <div class="storefront-toolbar">
+              <label class="storefront-search">
+                <span>Search</span>
+                <input id="store-search" type="search" placeholder="Search products, services, or categories" />
+              </label>
+              <div class="storefront-filter-group" id="store-category-filters"></div>
+              <label class="storefront-sort">
+                <span>Sort</span>
+                <select id="store-sort">
+                  <option value="featured">Featured first</option>
+                  <option value="price-low">Price: low to high</option>
+                  <option value="price-high">Price: high to low</option>
+                  <option value="latest">Latest updates</option>
+                  <option value="type">Type</option>
+                </select>
+              </label>
+            </div>
+            <div id="online-store-list" class="asset-grid storefront-catalog-grid"></div>
+          </section>
+        </section>
+      </section>
+    </main>
+  </div>
+  <script src="./build-config.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>

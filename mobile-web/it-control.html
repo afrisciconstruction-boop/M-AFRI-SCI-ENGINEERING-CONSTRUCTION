@@ -1,0 +1,212 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#0b1e3b" />
+  <title>IT Control Center</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body data-page="it-control">
+  <div class="app-shell" id="app-shell">
+    <header class="topbar">
+      <img src="./pics/IMG-20220902-WA0001.jpg" alt="Company Logo" width="95px">
+      <h1></h1>
+      <div><button id="theme-toggle" class="btn">Dark Mode</button><button class="btn btn-primary" onclick="logout()">Log-Out</button><span id="active-user"></span></div>
+    </header>
+    <nav class="top-menu"><button class="menu-btn" onclick="window.location.href='product.html'">Product Profit</button>
+      <button class="menu-btn" onclick="window.location.href='users.html'">User Management</button>
+      <button class="menu-btn" onclick="window.location.href='it-control.html'">IT Control Center</button>
+    </nav>
+    <main class="main">
+      <section id="it-control" class="panel active">
+        <h2>Cyber Security & IT Control Center</h2>
+        <div class="page-detail-hero it-command-hero">
+          <div class="page-detail-panel">
+            <h3>Operations Command</h3>
+            <p class="page-detail-intro">Approve online account requests, monitor live sessions, manage assets, and publish company content from one accessible control room.</p>
+          </div>
+          <div class="page-detail-panel">
+            <h3>Security Watch</h3>
+            <ul class="page-detail-list">
+              <li>Review pending registration requests before they access the app.</li>
+              <li>See who is logged in, what page they are on, and their latest activity.</li>
+              <li>Track file health, content publishing state, and uploaded assets.</li>
+            </ul>
+          </div>
+        </div>
+
+        <section class="it-dashboard-grid">
+          <section class="it-card it-overview-card">
+            <div class="store-section-heading">
+              <div>
+                <span class="store-section-eyebrow">Overview</span>
+                <h3>System Snapshot</h3>
+              </div>
+              <span id="it-auth-status" class="alert-pill alert-info">Auth</span>
+            </div>
+            <div class="operations-metrics it-ops-metrics">
+              <div class="operations-metric"><span>Pending approvals</span><strong id="it-approval-count">0</strong><small>Online account requests awaiting IT/Admin action</small></div>
+              <div class="operations-metric"><span>Active sessions</span><strong id="it-session-count">0</strong><small>Users seen in the last few minutes</small></div>
+              <div class="operations-metric"><span>Uploaded assets</span><strong id="it-asset-count">0</strong><small>Media and file resources available for publishing</small></div>
+              <div class="operations-metric"><span>Health scan items</span><strong id="it-health-count">0</strong><small>Core files included in the latest verification sweep</small></div>
+            </div>
+            <div class="it-status-strip">
+              <div class="it-status-chip"><span>API</span><strong id="it-api-status">API: checking</strong></div>
+              <div class="it-status-chip"><span>Platform</span><strong id="it-platform-status">Platform</strong></div>
+              <div class="it-status-chip"><span>Accounts</span><strong><span id="it-approved-count">0</span> approved / <span id="it-total-users">0</span> total</strong></div>
+              <div class="it-status-chip"><span>Open issues</span><strong id="it-open-issues">0</strong></div>
+              <div class="it-status-chip"><span>Website</span><strong id="it-website-state">Draft</strong></div>
+              <div class="it-status-chip"><span>Recent activity</span><strong id="it-last-activity">No recent activity</strong></div>
+            </div>
+          </section>
+
+          <section class="it-card it-approval-card">
+            <div class="store-section-heading">
+              <div>
+                <span class="store-section-eyebrow">Approvals</span>
+                <h3>Online Account Requests</h3>
+              </div>
+              <p>Approve or decline new self-service registrations before they reach the live app.</p>
+            </div>
+            <ul id="it-registration-requests" class="admin-list"></ul>
+          </section>
+        </section>
+
+        <div class="dashboard-grid it-ops-layout">
+          <section class="it-card">
+            <h3>User Security Control</h3>
+            <p class="subtext">IT can review new accounts, delete users, and move into the full account screen when needed.</p>
+            <div class="form-actions">
+              <button class="btn btn-primary" type="button" id="it-open-users">Open User Management</button>
+            </div>
+            <ul id="it-user-quick-list" class="admin-list"></ul>
+          </section>
+          <section class="it-card">
+            <h3>Live Sessions</h3>
+            <p class="subtext">See who is logged in and which page they are currently using.</p>
+            <ul id="it-session-list" class="admin-list"></ul>
+          </section>
+          <section class="it-card">
+            <h3>System Health Scan</h3>
+            <p class="subtext">Checks core app files for existence, readability, and recent modification time.</p>
+            <ul id="it-health-list" class="admin-list"></ul>
+          </section>
+          <section class="it-card">
+            <h3>Activity Log</h3>
+            <p class="subtext">Recent screen views and heartbeat activity from logged-in users.</p>
+            <ul id="it-activity-list" class="admin-list"></ul>
+          </section>
+        </div>
+
+        <div class="dashboard-grid it-builder-layout">
+          <section class="it-card">
+            <div class="store-section-heading">
+              <div>
+                <span class="store-section-eyebrow">Builder</span>
+                <h3>AddWix Web Builder</h3>
+              </div>
+              <p>Manage live content, design settings, and website publishing with more detailed controls.</p>
+            </div>
+            <form id="it-content-form">
+              <div class="it-grid">
+                <section class="it-card">
+                  <h4>Brand And App Control</h4>
+                  <label>Public Phone Number<input id="it-phone" type="text" /></label>
+                  <label>Editable Headline / Text<textarea id="it-hero-text" rows="3"></textarea></label>
+                  <label>Layout Preset<select id="it-layout"><option value="standard">Standard</option><option value="compact">Compact</option><option value="wide">Wide</option></select></label>
+                  <label>App Theme<select id="it-theme"><option value="light">Navy / light surfaces</option><option value="dark">Navy / dark surfaces</option></select></label>
+                  <label>App Font Family<input id="it-font-family" type="text" placeholder="Inter, Poppins, Arial, Georgia" /></label>
+                  <label>Primary Color<input id="it-primary-color" type="text" placeholder="#2f59c7" /></label>
+                  <label>Accent Color<input id="it-accent-color" type="text" placeholder="#5b8fc9" /></label>
+                  <label>Surface Color<input id="it-surface-color" type="text" placeholder="#ffffff" /></label>
+                  <label>Text Color<input id="it-text-color" type="text" placeholder="#1c1f2b" /></label>
+                  <label>App Background URL<input id="it-background-url" type="url" /></label>
+                  <label>Hero Media URL<input id="it-media-url" type="url" /></label>
+                </section>
+                <section class="it-card">
+                  <h4>Website Template Setup</h4>
+                  <label class="it-checkbox"><input id="website-enabled" type="checkbox" /> Publish company website</label>
+                  <label>Website Template<select id="website-template"><option value="project-showcase">Project Showcase</option><option value="industrial-firm">Industrial Firm</option><option value="mega-contractor">Mega Contractor</option><option value="engineering-consultancy">Engineering Consultancy</option></select></label>
+                  <label>Industry Focus<input id="website-industry-focus" type="text" placeholder="Construction, engineering, project delivery" /></label>
+                  <label>Hero Label<input id="website-hero-label" type="text" placeholder="Construction and engineering" /></label>
+                  <label>Website Title<input id="website-title" type="text" /></label>
+                  <label>Website Tagline<textarea id="website-tagline" rows="2"></textarea></label>
+                  <label>About Section<textarea id="website-about" rows="4"></textarea></label>
+                  <label>Primary CTA Text<input id="website-cta" type="text" /></label>
+                  <label>Primary CTA URL<input id="website-primary-action-url" type="text" placeholder="#contact or https://..." /></label>
+                  <label>Secondary CTA Text<input id="website-secondary-action-text" type="text" placeholder="View capabilities" /></label>
+                  <label>Secondary CTA URL<input id="website-secondary-action-url" type="text" placeholder="#services or https://..." /></label>
+                  <label>Services / Section Titles<textarea id="website-sections" rows="4" placeholder="Structural Engineering&#10;Civil Works&#10;Procurement"></textarea></label>
+                  <label>Service Cards<textarea id="website-services-builder" rows="6" placeholder="Structural Engineering | Design, calculations, and documentation | Design and analysis&#10;Project Delivery | Site coordination and execution oversight | Site operations"></textarea></label>
+                  <label>Statistics Strip<textarea id="website-stats-builder" rows="5" placeholder="120+ | Projects tracked | Delivery and pipeline visibility&#10;8 | Departments connected | One construction mega app"></textarea></label>
+                  <label>Testimonials / Trust Blocks<textarea id="website-testimonials-builder" rows="5" placeholder="Clearer site and office coordination than our old setup. | Operations Lead | Civil contractor"></textarea></label>
+                  <label>Website Hero Media URL<input id="website-media-url" type="url" /></label>
+                </section>
+              </div>
+              <label>Operations Notes<textarea id="it-operations-notes" rows="4"></textarea></label>
+              <div class="form-actions">
+                <button class="btn btn-primary" type="submit">Save IT Content</button>
+                <button class="btn" type="button" id="it-open-website">Preview Website</button>
+              </div>
+            </form>
+          </section>
+
+          <section class="it-card">
+            <h3>Uploaded Assets</h3>
+            <div class="upload-row">
+              <label>Upload file<input id="it-upload-file" type="file" accept=".csv,.txt,.pdf,.doc,.docx,image/*,video/mp4" /></label>
+              <label>Upload asset target<select id="it-upload-target">
+                <option value="media_url">App media</option>
+                <option value="background_url">App background</option>
+                <option value="website_media_url">Website hero media</option>
+              </select></label>
+              <button class="btn" id="it-upload-btn" type="button">Upload Asset</button>
+            </div>
+            <ul id="it-asset-list" class="admin-list"></ul>
+          </section>
+        </div>
+
+        <div class="dashboard-grid it-preview-layout">
+          <section class="it-card">
+            <h3>Published Website Preview</h3>
+            <div class="website-preview-card">
+              <h4 id="website-preview-title"></h4>
+              <div class="chip" id="website-preview-theme"></div>
+              <p id="website-preview-industry"></p>
+              <p id="website-preview-tagline"></p>
+              <p id="website-preview-about"></p>
+              <div class="chip" id="website-preview-cta"></div>
+              <div id="website-preview-state" class="asset-meta"></div>
+            </div>
+            <ul id="website-preview-sections" class="admin-list"></ul>
+            <ul id="website-preview-services" class="admin-list"></ul>
+            <div id="website-preview-stats" class="operations-metrics"></div>
+            <div id="website-preview-testimonials" class="published-blocks"></div>
+            <div id="website-preview-media" class="browser-frame"></div>
+            <div id="website-preview-blocks" class="published-blocks"></div>
+          </section>
+          <section class="it-card">
+            <h3>Content Blocks</h3>
+            <form id="it-block-form">
+              <label>Block Type
+                <select id="it-block-type">
+                  <option value="text">Text</option>
+                  <option value="media">Media</option>
+                  <option value="file">File</option>
+                </select>
+              </label>
+              <label>Block Value<textarea id="it-block-value" rows="4"></textarea></label>
+              <button class="btn" type="submit">Add Block</button>
+            </form>
+            <ul id="it-block-list" class="admin-list"></ul>
+          </section>
+        </div>
+      </section>
+    </main>
+  </div>
+  <script src="./build-config.js"></script>
+  <script src="app.js"></script>
+  <script src="it-control.js"></script>
+</body>
+</html>

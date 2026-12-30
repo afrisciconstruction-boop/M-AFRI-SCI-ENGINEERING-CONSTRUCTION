@@ -1,0 +1,67 @@
+{
+  "configVersion": 1,
+  "app": {
+    "name": "M Afri Sci Engineering & Construction",
+    "shortName": "M Afri Sci",
+    "tagline": "Business Workspace",
+    "description": "A unified workspace for business operations, project management, and company records.",
+    "themeColor": "#102744",
+    "defaultWorkspace": "operations",
+    "storageKey": "maf-sc-workspace"
+  },
+  "workspaces": [
+    {
+      "id": "operations",
+      "label": "M Afri Sci Operations",
+      "shortLabel": "Operations",
+      "icon": "M",
+      "description": "Manage your company operations, people, finance, projects, clients, marketing, and sales after signing in.",
+      "entry": "login.html",
+      "status": "Secure sign in",
+      "features": [
+        { "id": "login", "label": "Sign in", "group": "Start here", "entry": "login.html", "description": "Sign in or register for the operations app." },
+        { "id": "dashboard", "label": "Dashboard", "group": "Start here", "entry": "dashboard.html" },
+        { "id": "timeline", "label": "Company timeline", "group": "Start here", "entry": "timeline.html" },
+        { "id": "projects", "label": "Projects", "group": "Projects & delivery", "entry": "projects.html" },
+        { "id": "clients", "label": "Clients", "group": "Projects & delivery", "entry": "clients.html" },
+        { "id": "appointments", "label": "Appointments", "group": "Projects & delivery", "entry": "appointments.html" },
+        { "id": "afriscihouseplans", "label": "House plans", "group": "Projects & delivery", "entry": "afriscihouseplans.html" },
+        { "id": "employees", "label": "Employees", "group": "People & access", "entry": "employees.html" },
+        { "id": "humanresources", "label": "Human resources", "group": "People & access", "entry": "humanresources.html" },
+        { "id": "users", "label": "User access", "group": "People & access", "entry": "users.html" },
+        { "id": "finance", "label": "Finance", "group": "Sales & finance", "entry": "finance.html" },
+        { "id": "product", "label": "Products", "group": "Sales & finance", "entry": "product.html" },
+        { "id": "online-store", "label": "Online store", "group": "Sales & finance", "entry": "online-store.html" },
+        { "id": "marketing", "label": "Marketing", "group": "Marketing & communications", "entry": "marketing.html" },
+        { "id": "advertising", "label": "Advertising", "group": "Marketing & communications", "entry": "advertising.html" },
+        { "id": "socialmedia", "label": "Social media", "group": "Marketing & communications", "entry": "socialmedia.html" },
+        { "id": "campaigns", "label": "Campaigns", "group": "Marketing & communications", "entry": "campaigns.html" },
+        { "id": "website", "label": "Company website", "group": "Company & system", "entry": "website.html" },
+        { "id": "settings", "label": "Company settings", "group": "Company & system", "entry": "settings.html" },
+        { "id": "it-control", "label": "IT control", "group": "Company & system", "entry": "it-control.html" },
+        { "id": "index2", "label": "Legacy app page", "group": "Additional pages", "entry": "index2.html" },
+        { "id": "pilot", "label": "Pilot page", "group": "Additional pages", "entry": "pilot.html" },
+        { "id": "todelete", "label": "Marketing dashboard draft", "group": "Additional pages", "entry": "todelete.html" }
+      ]
+    },
+    {
+      "id": "siteledger",
+      "label": "Projects & Company Records",
+      "shortLabel": "Project records",
+      "icon": "▦",
+      "description": "Open the SiteLedger workspace for project, client, and company records.",
+      "entry": "siteledger/index.html",
+      "status": "Project records",
+      "features": [
+        { "id": "siteledger-projects", "label": "Project records", "entry": "siteledger/index.html" },
+        { "id": "siteledger-clients", "label": "Client records", "entry": "siteledger/index.html" },
+        { "id": "siteledger-company", "label": "Company records", "entry": "siteledger/index.html" }
+      ]
+    }
+  ],
+  "security": {
+    "requireSignInForOperations": true,
+    "keepServerSecretsOutOfBrowserConfig": true,
+    "apiRootSource": "Existing server and mobile build configuration"
+  }
+}

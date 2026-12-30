@@ -1,0 +1,62 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" role="img" aria-label="M AFRI SCI HOUSE PLANS icon">
+  <defs>
+    <linearGradient id="card" x1="0" x2="1" y1="0" y2="1">
+      <stop offset="0%" stop-color="#0b1d33"/>
+      <stop offset="58%" stop-color="#0f4f63"/>
+      <stop offset="100%" stop-color="#17807d"/>
+    </linearGradient>
+    <linearGradient id="roofLeft" x1="0" x2="1" y1="0" y2="1">
+      <stop offset="0%" stop-color="#d98a5c"/>
+      <stop offset="100%" stop-color="#a75030"/>
+    </linearGradient>
+    <linearGradient id="roofRight" x1="0" x2="1" y1="0" y2="1">
+      <stop offset="0%" stop-color="#8d4128"/>
+      <stop offset="100%" stop-color="#6d2f1d"/>
+    </linearGradient>
+    <linearGradient id="ridge" x1="0" x2="1" y1="0" y2="1">
+      <stop offset="0%" stop-color="#f4d082"/>
+      <stop offset="100%" stop-color="#d9a94d"/>
+    </linearGradient>
+    <filter id="shadow" x="-20%" y="-20%" width="140%" height="160%">
+      <feDropShadow dx="0" dy="18" stdDeviation="18" flood-color="#02060b" flood-opacity="0.35"/>
+    </filter>
+  </defs>
+  <rect x="36" y="42" width="440" height="440" rx="98" fill="#03101d" opacity="0.28"/>
+  <rect x="32" y="32" width="448" height="448" rx="98" fill="url(#card)" filter="url(#shadow)"/>
+  <g opacity="0.18" stroke="#9aeafc" stroke-width="2">
+    <path d="M96 128H416"/>
+    <path d="M96 168H416"/>
+    <path d="M96 208H416"/>
+    <path d="M96 248H416"/>
+    <path d="M96 288H416"/>
+    <path d="M96 328H416"/>
+    <path d="M96 368H416"/>
+    <path d="M128 96V416"/>
+    <path d="M168 96V416"/>
+    <path d="M208 96V416"/>
+    <path d="M248 96V416"/>
+    <path d="M288 96V416"/>
+    <path d="M328 96V416"/>
+    <path d="M368 96V416"/>
+  </g>
+  <polygon points="114,340 256,270 396,340 260,418" fill="#154859" opacity="0.9"/>
+  <g fill="none" stroke="#9aeafc" stroke-linecap="round">
+    <path d="M150 354L266 296" opacity="0.6"/>
+    <path d="M184 372L302 314" opacity="0.46"/>
+    <path d="M220 390L338 332" opacity="0.38"/>
+    <path d="M256 270V414" opacity="0.22"/>
+  </g>
+  <g filter="url(#shadow)">
+    <polygon points="174,278 256,236 256,364 174,404" fill="#f3ecdf"/>
+    <polygon points="256,236 338,278 338,404 256,364" fill="#cfbfaa"/>
+    <polygon points="154,246 210,178 256,214 200,280" fill="url(#roofLeft)"/>
+    <polygon points="256,214 302,178 358,246 312,280" fill="url(#roofRight)"/>
+    <polygon points="210,178 256,142 302,178 256,214" fill="url(#ridge)"/>
+    <polygon points="286,138 312,152 312,210 286,196" fill="#8e4b31"/>
+  </g>
+  <g opacity="0.95">
+    <path d="M146 330L212 294L256 330L308 286L380 330" fill="none" stroke="#8fe7fa" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/>
+    <circle cx="132" cy="330" r="10" fill="none" stroke="#ffffff" stroke-opacity="0.45" stroke-width="4"/>
+    <circle cx="392" cy="330" r="10" fill="none" stroke="#ffffff" stroke-opacity="0.45" stroke-width="4"/>
+  </g>
+</svg>

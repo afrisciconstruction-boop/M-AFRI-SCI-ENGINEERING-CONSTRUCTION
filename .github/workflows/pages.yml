@@ -29,6 +29,7 @@ jobs:
         run: npm run build:web
         env:
           APP_BUILD_TARGET: web
+          APP_API_ROOT: ${{ vars.APP_API_ROOT }}
       - uses: actions/configure-pages@v5
       - uses: actions/upload-pages-artifact@v3
         with:
