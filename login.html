@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#0b1e3b" />
+  <title>M AFRI SCI ENGINEERING & CONSTRUCTION - Login</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body data-page="login">
+  <div id="login" class="login-screen">
+    <div class="login-video-shell" aria-hidden="true">
+      <img class="login-video" src="./pics/IMG-20220902-WA0001.jpg" alt="" />
+    </div>
+    <div class="login-video-tint"></div>
+    <div class="login-motion-grid" aria-hidden="true"></div>
+    <div class="login-motion-beam login-motion-beam-1" aria-hidden="true"></div>
+    <div class="login-motion-beam login-motion-beam-2" aria-hidden="true"></div>
+    <div class="login-orb login-orb-1"></div>
+    <div class="login-orb login-orb-2"></div>
+    <div class="login-orb login-orb-3"></div>
+    <div class="login-panel">
+      <h2>WELCOME</h2>
+      <p class="login-tagline">Login is required before any company information is visible.</p>
+      <section id="api-diagnostics" class="api-diagnostics" hidden aria-live="polite">
+        <div class="api-diagnostics-header">
+          <h3>API connection problem</h3>
+          <button type="button" class="btn api-diagnostics-close" onclick="hideApiDiagnostics()">Dismiss</button>
+        </div>
+        <p id="api-diagnostics-message" class="api-diagnostics-message"></p>
+        <dl class="api-diagnostics-grid">
+          <div>
+            <dt>API address</dt>
+            <dd id="api-diagnostics-root"></dd>
+          </div>
+          <div>
+            <dt>Platform</dt>
+            <dd id="api-diagnostics-platform"></dd>
+          </div>
+          <div>
+            <dt>Error</dt>
+            <dd id="api-diagnostics-error"></dd>
+          </div>
+        </dl>
+        <ul class="api-diagnostics-checklist">
+          <li>Keep the backend running on this computer.</li>
+          <li>Use the same Wi-Fi network for the phone and the computer.</li>
+          <li>Confirm the API server is reachable at the address shown above.</li>
+        </ul>
+      </section>
+      <form id="login-form" onsubmit="login(event)">
+        <section id="api-root-section" class="api-diagnostics" hidden aria-live="polite">
+          <div class="api-diagnostics-header">
+            <h3>Server settings</h3>
+          </div>
+          <p class="api-diagnostics-message">On Android and iPhone builds, set the reachable backend URL here before signing in. In the browser, Admin and IT users can adjust it when needed.</p>
+          <label>API URL<input id="api-root-input" type="url" inputmode="url" placeholder="http://192.168.1.50:4000/api or https://api.example.com/api" autocomplete="off" /></label>
+        </section>
+        <label>Username<input id="username" autocomplete="username" required /></label>
+        <label>Password<input id="password" type="password" autocomplete="current-password" required /></label>
+        <div class="login-actions">
+          <button type="submit" class="btn btn-primary">Login</button>
+          <button type="button" class="btn" onclick="logout()">Logout</button>
+        </div>
+      </form>
+      <p>Enter your account credentials to continue.</p>
+      <div class="login-actions login-secondary-actions">
+        <button type="button" class="btn btn-secondary" id="register-toggle-btn" aria-expanded="false" aria-controls="register-panel">Register New Account</button>
+      </div>
+      <section id="register-panel" class="api-diagnostics api-diagnostics-success" aria-live="polite" hidden>
+        <div class="api-diagnostics-header">
+          <h3>Create your own account</h3>
+        </div>
+        <p class="api-diagnostics-message">New accounts are submitted for Admin or IT approval before the first login.</p>
+        <form id="register-form" onsubmit="registerUser(event)">
+          <label>New Username<input id="register-username" autocomplete="username" minlength="3" required /></label>
+          <label>New Password<input id="register-password" type="password" autocomplete="new-password" minlength="6" required /></label>
+          <label>Account Type
+            <select id="register-role">
+              <option value="viewer">Standard User</option>
+              <option value="store">Online Store Seller</option>
+            </select>
+          </label>
+          <div class="login-actions">
+            <button type="submit" class="btn btn-secondary">Register Account</button>
+          </div>
+        </form>
+      </section>
+    </div>
+  </div>
+  <script src="./build-config.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>

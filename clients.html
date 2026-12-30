@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#0b1e3b" />
+  <title>Clients</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body data-page="clients">
+  <div class="app-shell" id="app-shell">
+    <header class="topbar"><img src="./pics/IMG-20220902-WA0001.jpg" alt="Company Logo" width="95"><h1></h1><div><button id="theme-toggle" class="btn">Dark Mode</button><button class="btn btn-primary" onclick="logout()">Log-Out</button><span id="active-user"></span></div></header>
+    <nav class="top-menu">
+      <button class="menu-btn" onclick="window.location.href='dashboard.html'">Dashboard</button>
+      <button class="menu-btn" onclick="window.location.href='marketing.html'">Marketing & Analysis</button>
+      <button class="menu-btn" onclick="window.location.href='advertising.html'">Advertising</button>
+      <button class="menu-btn" onclick="window.location.href='socialmedia.html'">Social Media</button>
+      <button class="menu-btn" onclick="window.location.href='campaigns.html'">Email & SMS Campaigns</button>
+      <button class="menu-btn" onclick="window.location.href='appointments.html'">Calendar / Appointments</button>
+      <button class="menu-btn" onclick="window.location.href='humanresources.html'">Human Resources</button>
+      <button class="menu-btn" onclick="window.location.href='clients.html'">Clients</button>
+      <button class="menu-btn" onclick="window.location.href='projects.html'">Project Management</button><button class="menu-btn" onclick="window.location.href='product.html'">Product Profit</button>
+      <button class="menu-btn" onclick="window.location.href='employees.html'">Employee Management</button>
+      <button class="menu-btn" onclick="window.location.href='finance.html'">Quotation & Invoice</button>
+      <button class="menu-btn" onclick="window.location.href='settings.html'">Company Settings</button>
+      <button class="menu-btn" onclick="window.location.href='it-control.html'" style="display:none" id="it-menu-btn">IT Control Center</button>
+    </nav>
+    <main class="main">
+      <section id="clients" class="panel active">
+        <h2>Client Relationship Workspace</h2>
+        <div class="dashboard-grid">
+          <section class="it-card">
+            <h3>Client Profile</h3>
+            <form id="client-form" onsubmit="submitClient(event)">
+              <input type="hidden" id="client-edit-id" />
+              <div class="department-form-grid">
+                <label>Name<input id="client-name" required /></label>
+                <label>Contact Person<input id="client-contact-person" /></label>
+                <label>Company<input id="client-company" /></label>
+                <label>Industry<input id="client-industry" /></label>
+                <label>Email<input id="client-email" type="email" /></label>
+                <label>Phone<input id="client-phone" /></label>
+                <label>Stage<select id="client-stage"><option>Lead</option><option>Qualified</option><option>Proposal</option><option>Negotiation</option><option>Active Client</option><option>Dormant</option></select></label>
+                <label>Status<select id="client-status"><option>Open</option><option>At Risk</option><option>Won</option><option>Lost</option><option>On Hold</option></select></label>
+                <label>Priority<select id="client-priority"><option>Low</option><option>Normal</option><option>High</option><option>VIP</option></select></label>
+                <label>Source<input id="client-source" placeholder="Referral, website, Meta ads" /></label>
+                <label>Assigned To<input id="client-assigned-to" placeholder="Account owner" /></label>
+                <label>Potential Value<input id="client-deal-value" type="number" min="0" step="0.01" value="0" /></label>
+                <label>City<input id="client-city" /></label>
+                <label>Country<input id="client-country" /></label>
+                <label>Last Contact<input id="client-last-contact" type="date" /></label>
+                <label>Next Follow-Up<input id="client-next-follow-up" type="date" /></label>
+                <label>Tags<input id="client-tags" placeholder="high-value, referral, commercial" /></label>
+                <label class="department-form-span">Notes<textarea id="client-notes" rows="4"></textarea></label>
+              </div>
+              <div class="form-actions">
+                <button class="btn" type="submit" id="client-submit" data-default-label="Add Client">Add Client</button>
+                <button type="button" class="btn btn-secondary" onclick="resetInlineEditor('client-form','client-edit-id','client-submit'); document.getElementById('client-form').reset();">Cancel Edit</button>
+              </div>
+            </form>
+          </section>
+          <section class="it-card">
+            <h3>Follow-Up Queue</h3>
+            <div id="client-followup-list" class="admin-list"></div>
+          </section>
+        </div>
+        <div class="dashboard-grid">
+          <section class="it-card">
+            <h3>Relationship Stages</h3>
+            <div id="client-stage-board" class="kanban-grid"></div>
+          </section>
+          <section class="it-card">
+            <h3>Client Register</h3>
+            <ul id="client-list" class="admin-list"></ul>
+          </section>
+        </div>
+      </section>
+    </main>
+  </div>
+  <script src="./build-config.js"></script><script src="app.js"></script>
+</body>
+</html>

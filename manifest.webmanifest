@@ -1,0 +1,25 @@
+{
+  "name": "M AFRI SCI ENGINEERING & CONSTRUCTION",
+  "short_name": "M AFRI SCI",
+  "description": "A unified workspace for business operations, projects, clients, finance, people, and company records.",
+  "start_url": "./index.html",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait-primary",
+  "background_color": "#f4f7fb",
+  "theme_color": "#102744",
+  "icons": [
+    {
+      "src": "./icons/app-icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "./icons/app-icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any maskable"
+    }
+  ]
+}

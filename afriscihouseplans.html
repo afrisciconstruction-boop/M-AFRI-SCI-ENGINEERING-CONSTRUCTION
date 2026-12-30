@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#0b1e3b" />
+  <title>M AFRI SCI ENGINEERING & CONSTRUCTION</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body data-page="afriscihouseplans">
+  <div class="app-shell" id="app-shell">
+    <header class="topbar"><img src="./pics/IMG-20220902-WA0001.jpg" alt="Company Logo" width="95"><h1></h1><div><button id="theme-toggle" class="btn">Dark Mode</button><button class="btn btn-primary" onclick="logout()">Log-Out</button><span id="active-user"></span></div></header>
+    <nav class="top-menu">
+      <button class="menu-btn" onclick="window.location.href='dashboard.html'">Dashboard</button>
+      <button class="menu-btn" onclick="window.location.href='marketing.html'">Marketing & Analysis</button>
+      <button class="menu-btn" onclick="window.location.href='advertising.html'">Advertising</button>
+      <button class="menu-btn" onclick="window.location.href='socialmedia.html'">Social Media</button>
+      <button class="menu-btn" onclick="window.location.href='campaigns.html'">Email & SMS Campaigns</button>
+      <button class="menu-btn" onclick="window.location.href='appointments.html'">Calendar / Appointments</button>
+      <button class="menu-btn" onclick="window.location.href='humanresources.html'">Human Resources</button>
+      <button class="menu-btn" onclick="window.location.href='clients.html'">Clients</button>
+      <button class="menu-btn" onclick="window.location.href='afriscihouseplans.html'">M AFRI SCI ENGINEERING & CONSTRUCTION</button>
+      <button class="menu-btn" onclick="window.location.href='projects.html'">Project Management</button><button class="menu-btn" onclick="window.location.href='product.html'">Product Profit</button>
+      <button class="menu-btn" onclick="window.location.href='employees.html'">Employee Management</button>
+      <button class="menu-btn" onclick="window.location.href='finance.html'">Quotation & Invoice</button>
+      <button class="menu-btn" onclick="window.location.href='settings.html'">Company Settings</button>
+      <button class="menu-btn" onclick="window.location.href='it-control.html'" style="display:none" id="it-menu-btn">IT Control Center</button>
+    </nav>
+    <main class="main">
+      <section id="afriscihouseplans" class="panel active">
+        <h2>M AFRI SCI ENGINEERING & CONSTRUCTION</h2>
+        <div class="dashboard-grid">
+          <section class="it-card">
+            <h3>House Plan Project</h3>
+            <form id="afriscihouseplans-form" onsubmit="submitAfrisciHousePlans(event)">
+              <input type="hidden" id="afriscihouseplans-edit-id" />
+              <div class="department-form-grid">
+                <label>Project Name<input id="afriscihouseplans-project-name" required /></label>
+                <label>Client Name<input id="afriscihouseplans-client-name" required /></label>
+                <label>Architect<input id="afriscihouseplans-architect-name" /></label>
+                <label>Location<input id="afriscihouseplans-location" /></label>
+                <label>Budget<input id="afriscihouseplans-budget" type="number" min="0" step="0.01" value="0" /></label>
+                <label>Status<select id="afriscihouseplans-status"><option>Planning</option><option>Design</option><option>Construction</option><option>Completed</option><option>On Hold</option></select></label>
+                <label>Start Date<input id="afriscihouseplans-start-date" type="date" /></label>
+                <label>End Date<input id="afriscihouseplans-end-date" type="date" /></label>
+                <label class="department-form-span">Notes<textarea id="afriscihouseplans-notes" rows="4"></textarea></label>
+              </div>
+              <div class="form-actions">
+                <button class="btn" type="submit" id="afriscihouseplans-submit" data-default-label="Add House Plan">Add House Plan</button>
+                <button type="button" class="btn btn-secondary" onclick="resetInlineEditor('afriscihouseplans-form','afriscihouseplans-edit-id','afriscihouseplans-submit'); document.getElementById('afriscihouseplans-form').reset();">Cancel Edit</button>
+              </div>
+            </form>
+          </section>
+          <section class="it-card">
+            <h3>Project Register</h3>
+            <ul id="afriscihouseplans-list" class="admin-list"></ul>
+          </section>
+        </div>
+      </section>
+    </main>
+  </div>
+  <script src="./build-config.js"></script><script src="app.js"></script>
+</body>
+</html>

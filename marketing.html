@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#0b1e3b" />
+  <title>Marketing</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body data-page="marketing">
+  <div class="app-shell" id="app-shell">
+    <header class="topbar">
+      <img src="./pics/IMG-20220902-WA0001.jpg" alt="Company Logo" width="95">
+      <h1></h1>
+      <div><button id="theme-toggle" class="btn">Dark Mode</button><button class="btn btn-primary" onclick="logout()">Log-Out</button><span id="active-user"></span></div>
+    </header>
+    <nav class="top-menu">
+      <button class="menu-btn" onclick="window.location.href='dashboard.html'">Dashboard</button>
+      <button class="menu-btn" onclick="window.location.href='marketing.html'">Marketing & Analysis</button>
+      <button class="menu-btn" onclick="window.location.href='advertising.html'">Advertising</button>
+      <button class="menu-btn" onclick="window.location.href='socialmedia.html'">Social Media</button>
+      <button class="menu-btn" onclick="window.location.href='campaigns.html'">Email & SMS Campaigns</button>
+      <button class="menu-btn" onclick="window.location.href='appointments.html'">Calendar / Appointments</button>
+      <button class="menu-btn" onclick="window.location.href='humanresources.html'">Human Resources</button>
+      <button class="menu-btn" onclick="window.location.href='clients.html'">Clients</button>
+      <button class="menu-btn" onclick="window.location.href='projects.html'">Project Management</button><button class="menu-btn" onclick="window.location.href='product.html'">Product Profit</button>
+      <button class="menu-btn" onclick="window.location.href='employees.html'">Employee Management</button>
+      <button class="menu-btn" onclick="window.location.href='finance.html'">Quotation & Invoice</button>
+      <button class="menu-btn" onclick="window.location.href='settings.html'">Company Settings</button>
+      <button class="menu-btn" onclick="window.location.href='it-control.html'" style="display:none" id="it-menu-btn">IT Control Center</button>
+    </nav>
+    <main class="main">
+      <section id="marketing" class="panel active">
+        <h2>Marketing And Analysis Command Center</h2>
+        <div class="cards dashboard-cards">
+          <div class="card"><strong id="marketing-total-budget">$0</strong><span>Total budget</span></div>
+          <div class="card"><strong id="marketing-total-leads">0</strong><span>Total leads</span></div>
+          <div class="card"><strong id="marketing-total-revenue">$0</strong><span>Revenue influenced</span></div>
+          <div class="card"><strong id="marketing-average-roi">0%</strong><span>Average ROI</span></div>
+        </div>
+        <div class="dashboard-grid">
+          <section class="it-card">
+            <h3>Campaign Planner</h3>
+            <form id="marketing-form" onsubmit="submitMarketing(event)">
+              <input type="hidden" id="marketing-edit-id" />
+              <div class="department-form-grid">
+                <label>Campaign Name<input type="text" id="marker-name" required /></label>
+                <label>Channel<input type="text" id="marker-channel" placeholder="Google Search, Referral, Email" /></label>
+                <label>Objective<input type="text" id="marketing-objective" placeholder="Lead generation, retention, launch" /></label>
+                <label>Owner<input type="text" id="marketing-owner" placeholder="Marketing lead" /></label>
+                <label>Audience<input type="text" id="marketing-audience" placeholder="SMEs, homeowners, warm leads" /></label>
+                <label>Funnel Stage<select id="marketing-stage"><option>Awareness</option><option>Consideration</option><option>Decision</option><option>Retention</option></select></label>
+                <label>Status<select id="marketing-status"><option>Planned</option><option>Active</option><option>Optimizing</option><option>Paused</option><option>Completed</option></select></label>
+                <label>Start Date<input id="marketing-start" type="date" /></label>
+                <label>End Date<input id="marketing-end" type="date" /></label>
+                <label>Budget<input id="marker-budget" type="number" required min="0" /></label>
+                <label>Expected ROI<input id="marker-roi" type="number" required min="0" /></label>
+                <label>Leads<input id="marker-leads" type="number" min="0" value="0" /></label>
+                <label>Qualified Leads<input id="marker-qualified-leads" type="number" min="0" value="0" /></label>
+                <label>Conversions<input id="marker-conversions" type="number" min="0" value="0" /></label>
+                <label>Revenue<input id="marker-revenue" type="number" min="0" value="0" step="0.01" /></label>
+                <label class="department-form-span">Next Action<input id="marketing-next-action" type="text" placeholder="Review CPL, brief design, update landing page" /></label>
+                <label class="department-form-span">Content Plan<textarea id="marketing-content-plan" rows="4" placeholder="Key messages, offers, hooks, timeline"></textarea></label>
+              </div>
+              <div class="form-actions">
+                <button type="submit" class="btn" id="marketing-submit" data-default-label="Add Campaign">Add Campaign</button>
+                <button type="button" class="btn btn-secondary" onclick="resetInlineEditor('marketing-form','marketing-edit-id','marketing-submit'); document.getElementById('marketing-form').reset();">Cancel Edit</button>
+              </div>
+            </form>
+          </section>
+          <section class="it-card">
+            <h3>Performance Trends</h3>
+            <canvas id="marketing-budget-chart" width="600" height="260"></canvas>
+            <canvas id="marketing-roi-chart" width="600" height="260"></canvas>
+          </section>
+        </div>
+        <div class="dashboard-grid">
+          <section class="it-card">
+            <h3>Priority Actions</h3>
+            <div id="marketing-priority-list" class="admin-list"></div>
+          </section>
+          <section class="it-card">
+            <h3>Funnel Pipeline</h3>
+            <div id="marketing-stage-board" class="kanban-grid"></div>
+          </section>
+        </div>
+        <section class="it-card">
+          <h3>Campaign Register</h3>
+          <table class="table">
+            <thead>
+              <tr><th>Campaign</th><th>Owner</th><th>Stage</th><th>Status</th><th>Budget</th><th>Leads</th><th>Qualified</th><th>Conversions</th><th>Revenue</th><th>ROI</th><th>Actions</th></tr>
+            </thead>
+            <tbody id="marketing-list"></tbody>
+          </table>
+        </section>
+      </section>
+    </main>
+  </div>
+  <script src="./build-config.js"></script><script src="app.js"></script>
+</body>
+</html>

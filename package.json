@@ -1,0 +1,51 @@
+{
+  "name": "m-afri-sci-engineering-construction",
+  "version": "1.0.0",
+  "description": "M AFRI SCI ENGINEERING & CONSTRUCTION - engineering, construction, project, client, and business operations app",
+  "main": "server.js",
+  "scripts": {
+    "test": "jest --runInBand",
+    "start": "node server.js",
+    "stop:server": "node scripts/stop-server.js",
+    "restart:server": "npm run stop:server && npm run start",
+    "dev": "nodemon server.js",
+    "verify:syntax": "node --check server.js && node --check app.js && node --check scripts/smoke-api.js",
+    "smoke:api": "node scripts/smoke-api.js",
+    "supabase:bootstrap-admin": "node scripts/bootstrap-supabase-admin.js",
+    "build:web": "node scripts/stage-mobile-web.js",
+    "mobile:web": "node scripts/stage-mobile-web.js",
+    "cap:sync": "npm run mobile:web && node node_modules/@capacitor/cli/bin/capacitor sync",
+    "cap:add:android": "npm run mobile:web && node node_modules/@capacitor/cli/bin/capacitor add android",
+    "cap:add:ios": "npm run mobile:web && node node_modules/@capacitor/cli/bin/capacitor add ios",
+    "cap:open:android": "node node_modules/@capacitor/cli/bin/capacitor open android",
+    "cap:open:ios": "node node_modules/@capacitor/cli/bin/capacitor open ios",
+    "cap:doctor": "node node_modules/@capacitor/cli/bin/capacitor doctor",
+    "build": "npm run verify:syntax && SMOKE_SKIP_IF_NO_SERVER=1 npm run smoke:api",
+    "build:release": "node scripts/build-release.js",
+    "audit:high": "npm audit --omit=dev --audit-level=high",
+    "audit:tree": "npm ls node-gyp tar make-fetch-happen http-proxy-agent @tootallnate/once --omit=dev",
+    "security:check": "npm run audit:tree && npm run audit:high"
+  },
+  "devDependencies": {
+    "@capacitor/cli": "^8.3.4",
+    "jest": "^29.0.0",
+    "jest-environment-jsdom": "^29.0.0",
+    "puppeteer": "^25.0.4",
+    "supertest": "^6.3.3"
+  },
+  "dependencies": {
+    "@capacitor/android": "^6.2.1",
+    "@capacitor/browser": "^6.0.6",
+    "@capacitor/core": "^6.2.1",
+    "@capacitor/ios": "^6.2.1",
+    "@supabase/supabase-js": "^2.90.1",
+    "body-parser": "^1.20.2",
+    "cors": "^2.8.5",
+    "express": "^4.18.2",
+    "jsonwebtoken": "^9.0.3",
+    "multer": "^2.1.1",
+    "nodemailer": "^8.0.4",
+    "pdfkit": "^0.18.0",
+    "pg": "^8.16.3"
+  }
+}

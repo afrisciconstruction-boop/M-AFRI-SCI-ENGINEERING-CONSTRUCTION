@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#0b1e3b" />
+  <title>Employee Management</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body data-page="employees">
+  <div class="app-shell" id="app-shell">
+    <header class="topbar"><img src="./pics/IMG-20220902-WA0001.jpg" alt="Company Logo" width="95"><h1></h1><div><button id="theme-toggle" class="btn">Dark Mode</button><button class="btn btn-primary" onclick="logout()">Log-Out</button><span id="active-user"></span></div></header>
+    <nav class="top-menu">
+      <button class="menu-btn" onclick="window.location.href='dashboard.html'">Dashboard</button>
+      <button class="menu-btn" onclick="window.location.href='marketing.html'">Marketing & Analysis</button>
+      <button class="menu-btn" onclick="window.location.href='advertising.html'">Advertising</button>
+      <button class="menu-btn" onclick="window.location.href='socialmedia.html'">Social Media</button>
+      <button class="menu-btn" onclick="window.location.href='campaigns.html'">Email & SMS Campaigns</button>
+      <button class="menu-btn" onclick="window.location.href='appointments.html'">Calendar / Appointments</button>
+      <button class="menu-btn" onclick="window.location.href='humanresources.html'">Human Resources</button>
+      <button class="menu-btn" onclick="window.location.href='employees.html'">Employee Management</button>
+      <button class="menu-btn" onclick="window.location.href='clients.html'">Clients</button>
+      <button class="menu-btn" onclick="window.location.href='projects.html'">Project Management</button><button class="menu-btn" onclick="window.location.href='product.html'">Product Profit</button>
+      <button class="menu-btn" onclick="window.location.href='finance.html'">Quotation & Invoice</button>
+      <button class="menu-btn" onclick="window.location.href='settings.html'">Company Settings</button>
+      <button class="menu-btn" onclick="window.location.href='it-control.html'" style="display:none" id="it-menu-btn">IT Control Center</button>
+    </nav>
+    <main class="main">
+      <section id="employees" class="panel active">
+        <h2>Employee Management</h2>
+        <div class="dashboard-grid">
+          <section class="it-card">
+            <h3>Employee Profile</h3>
+            <form id="employee-form" onsubmit="submitEmployee(event)">
+              <input type="hidden" id="employee-edit-id" />
+              <div class="department-form-grid">
+                <label>Name<input id="emp-name" required /></label>
+                <label>Employee Number<input id="emp-number" /></label>
+                <label>Role<input id="emp-role" required /></label>
+                <label>Department<input id="emp-department" /></label>
+                <label>Employment Type<select id="emp-employment-type"><option>Full-Time</option><option>Part-Time</option><option>Contract</option><option>Intern</option></select></label>
+                <label>Manager<input id="emp-manager" /></label>
+                <label>Email<input id="emp-email" type="email" required /></label>
+                <label>Phone<input id="emp-phone" /></label>
+                <label>Location<input id="emp-location" /></label>
+                <label>Hire Date<input id="emp-hire-date" type="date" /></label>
+                <label>Status<select id="emp-status"><option>Active</option><option>On Leave</option><option>Probation</option><option>Inactive</option></select></label>
+                <label>Workload<select id="emp-workload"><option>Balanced</option><option>Busy</option><option>Overloaded</option><option>Available</option></select></label>
+                <label>Performance Status<select id="emp-performance-status"><option>Strong</option><option>On Track</option><option>Needs Support</option></select></label>
+                <label>Leave Balance<input id="emp-leave-balance" type="number" min="0" step="0.5" value="0" /></label>
+                <label>Next Review Date<input id="emp-next-review-date" type="date" /></label>
+                <label>Emergency Contact Name<input id="emp-emergency-name" /></label>
+                <label>Emergency Contact Phone<input id="emp-emergency-phone" /></label>
+                <label class="department-form-span">Skills<input id="emp-skills" placeholder="Design, procurement, sales, CAD" /></label>
+                <label class="department-form-span">Notes<textarea id="emp-notes" rows="3"></textarea></label>
+              </div>
+              <div class="form-actions">
+                <button class="btn" type="submit" id="employee-submit" data-default-label="Add Employee">Add Employee</button>
+                <button type="button" class="btn btn-secondary" onclick="resetInlineEditor('employee-form','employee-edit-id','employee-submit'); document.getElementById('employee-form').reset();">Cancel Edit</button>
+              </div>
+            </form>
+          </section>
+          <section class="it-card">
+            <h3>People Alerts</h3>
+            <div id="employee-alert-list" class="admin-list"></div>
+          </section>
+        </div>
+        <section class="it-card">
+          <h3>Team Directory</h3>
+          <ul id="employee-list" class="admin-list"></ul>
+        </section>
+      </section>
+    </main>
+  </div>
+  <script src="./build-config.js"></script><script src="app.js"></script>
+</body>
+</html>

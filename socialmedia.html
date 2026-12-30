@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#0b1e3b" />
+  <title>Social Media</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body data-page="socialmedia">
+  <div class="app-shell" id="app-shell">
+    <header class="topbar">
+      <img src="./pics/IMG-20220902-WA0001.jpg" alt="Company Logo" width="95">
+      <h1></h1>
+      <div><button id="theme-toggle" class="btn">Dark Mode</button><button class="btn btn-primary" onclick="logout()">Log-Out</button><span id="active-user"></span></div>
+    </header>
+    <nav class="top-menu">
+      <button class="menu-btn" onclick="window.location.href='dashboard.html'">Dashboard</button>
+      <button class="menu-btn" onclick="window.location.href='marketing.html'">Marketing & Analysis</button>
+      <button class="menu-btn" onclick="window.location.href='advertising.html'">Advertising</button>
+      <button class="menu-btn" onclick="window.location.href='socialmedia.html'">Social Media</button>
+      <button class="menu-btn" onclick="window.location.href='campaigns.html'">Email & SMS Campaigns</button>
+      <button class="menu-btn" onclick="window.location.href='appointments.html'">Calendar / Appointments</button>
+      <button class="menu-btn" onclick="window.location.href='humanresources.html'">Human Resources</button>
+      <button class="menu-btn" onclick="window.location.href='clients.html'">Clients</button>
+      <button class="menu-btn" onclick="window.location.href='projects.html'">Project Management</button><button class="menu-btn" onclick="window.location.href='product.html'">Product Profit</button>
+      <button class="menu-btn" onclick="window.location.href='employees.html'">Employee Management</button>
+      <button class="menu-btn" onclick="window.location.href='finance.html'">Quotation & Invoice</button>
+      <button class="menu-btn" onclick="window.location.href='settings.html'">Company Settings</button>
+      <button class="menu-btn" onclick="window.location.href='it-control.html'" style="display:none" id="it-menu-btn">IT Control Center</button>
+    </nav>
+    <main class="main">
+      <section id="socialmedia" class="panel active">
+        <h2>Social Media Centre</h2>
+        <div class="cards dashboard-cards">
+          <div class="card"><strong id="social-total-followers">0</strong><span>Total followers</span></div>
+          <div class="card"><strong id="social-total-impressions">0</strong><span>Total impressions</span></div>
+          <div class="card"><strong id="social-total-responses">0</strong><span>Ad responses</span></div>
+          <div class="card"><strong id="social-total-clicks">0</strong><span>Total clicks</span></div>
+        </div>
+        <div class="dashboard-grid">
+          <section class="it-card">
+            <h3>Friendly Account Control</h3>
+            <form id="socialmedia-form" onsubmit="submitSocialMedia(event)">
+              <input type="hidden" id="socialmedia-edit-id" />
+              <div class="department-form-grid">
+                <label>Platform
+                  <select id="sm-platform">
+                    <option value="Facebook">Facebook</option>
+                    <option value="Instagram">Instagram</option>
+                    <option value="YouTube">YouTube</option>
+                    <option value="TikTok">TikTok</option>
+                    <option value="X">X</option>
+                    <option value="LinkedIn">LinkedIn</option>
+                  </select>
+                </label>
+                <label>Account Name<input id="sm-account-name" required /></label>
+                <label>Handle<input id="sm-handle" placeholder="@brandname" /></label>
+                <label>Campaign / Ad Set<input id="sm-campaign" required /></label>
+                <label>Content Pillar<select id="sm-pillar"><option>Brand</option><option>Lead Gen</option><option>Education</option><option>Community</option><option>Recruitment</option></select></label>
+                <label>Login Status<select id="sm-login-status"><option value="Connected">Connected</option><option value="Needs Login">Needs Login</option><option value="Expired Session">Expired Session</option></select></label>
+                <label>Approval Status<select id="sm-approval-status"><option>Ready</option><option>Needs Review</option><option>Waiting On Client</option><option>Blocked</option></select></label>
+                <label>Assigned To<input id="sm-assigned-to" placeholder="Coordinator or social manager" /></label>
+                <label>Followers<input type="number" id="sm-followers" min="0" value="0" /></label>
+                <label>Impressions<input type="number" id="sm-impressions" required min="0" /></label>
+                <label>Ad Posts<input type="number" id="sm-ad-posts" min="0" value="0" /></label>
+                <label>Clicks<input type="number" id="sm-clicks" min="0" value="0" /></label>
+                <label>Responses From Ads<input type="number" id="sm-responses" min="0" value="0" /></label>
+                <label>Pending Replies<input type="number" id="sm-pending-replies" min="0" value="0" /></label>
+                <label>Engagement Rate %<input type="number" id="sm-engagement-rate" min="0" step="0.1" value="0" /></label>
+                <label>Next Post Date<input id="sm-next-post-date" type="date" /></label>
+                <label>Profile Link<input id="sm-profile-url" type="url" placeholder="https://www.instagram.com/yourbrand/" /></label>
+                <label>Published Post Link<input id="sm-post-url" type="url" placeholder="https://www.instagram.com/p/abc123/" /></label>
+                <label>Official API Provider
+                  <select id="sm-import-provider">
+                    <option value="">Use platform default</option>
+                    <option value="facebook">Facebook Pages</option>
+                    <option value="instagram">Instagram Business/Creator</option>
+                    <option value="youtube">YouTube</option>
+                    <option value="linkedin">LinkedIn</option>
+                    <option value="tiktok">TikTok</option>
+                  </select>
+                </label>
+                <label>External Account ID<input id="sm-external-account-id" placeholder="Page ID, IG user ID, LinkedIn org URN, YouTube channel ID" /></label>
+                <label>External Post ID<input id="sm-external-post-id" placeholder="Media ID or video ID for post-level metrics" /></label>
+                <label class="it-checkbox"><input id="sm-auto-import" type="checkbox" checked /> Automatically import public page data when account is linked</label>
+                <div id="social-import-status" class="asset-meta department-form-span"></div>
+                <label class="department-form-span">Notes<textarea id="sm-notes" rows="4" placeholder="Caption ideas, comment backlog, content blockers"></textarea></label>
+              </div>
+              <div class="form-actions">
+                <button class="btn" type="submit" id="socialmedia-submit" data-default-label="Save Social Account">Save Social Account</button>
+                <button type="button" class="btn btn-secondary" onclick="resetInlineEditor('socialmedia-form','socialmedia-edit-id','socialmedia-submit'); document.getElementById('socialmedia-form').reset();">Cancel Edit</button>
+              </div>
+            </form>
+          </section>
+          <section class="browser-shell">
+            <div class="browser-header">
+              <div class="browser-title">Quick Access Browser</div>
+              <div class="browser-status">Open channels fast without hunting for login pages</div>
+            </div>
+            <div class="browser-toolbar">
+              <div class="quick-links">
+                <button class="btn" type="button" onclick="openSocialBrowser('https://www.facebook.com/login')">Facebook</button>
+                <button class="btn" type="button" onclick="openSocialBrowser('https://www.instagram.com/accounts/login/')">Instagram</button>
+                <button class="btn" type="button" onclick="openSocialBrowser('https://accounts.google.com/signin/v2/identifier?service=youtube')">YouTube</button>
+                <button class="btn" type="button" onclick="openSocialBrowser('https://www.tiktok.com/login')">TikTok</button>
+                <button class="btn" type="button" onclick="openSocialBrowser('https://www.linkedin.com/login')">LinkedIn</button>
+              </div>
+              <input id="social-browser-url" type="url" placeholder="Search or enter website address" />
+              <button class="btn btn-primary" type="button" onclick="loadSocialBrowserUrl()">Open In App Browser</button>
+            </div>
+            <iframe id="social-browser-frame" class="browser-frame" title="Social platform browser"></iframe>
+            <div class="browser-footer">
+              <span class="chip">Stays inside app on mobile</span>
+              <span class="chip">Fast login recovery</span>
+              <span class="chip">Approval friendly</span>
+              <span class="chip">Team handoff ready</span>
+            </div>
+          </section>
+        </div>
+        <div class="dashboard-grid">
+          <section class="it-card">
+            <h3>Needs Attention</h3>
+            <div id="social-needs-attention" class="admin-list"></div>
+          </section>
+          <section class="it-card">
+            <h3>Platform Board</h3>
+            <div id="social-platform-board" class="kanban-grid"></div>
+          </section>
+        </div>
+        <section class="it-card">
+          <h3>Account And Response Table</h3>
+          <table class="table">
+            <thead>
+              <tr><th>Platform</th><th>Account</th><th>Status</th><th>Followers</th><th>Campaign</th><th>Approval</th><th>Pending Replies</th><th>Clicks</th><th>Responses</th><th>Links</th><th>Actions</th></tr>
+            </thead>
+            <tbody id="socialmedia-list"></tbody>
+          </table>
+        </section>
+      </section>
+    </main>
+  </div>
+  <script src="./build-config.js"></script><script src="app.js"></script>
+</body>
+</html>

@@ -1,0 +1,212 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#0b1e3b" />
+  <title>Finance, Quotations & Payroll</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body data-page="finance">
+  <div class="app-shell" id="app-shell">
+    <header class="topbar">
+      <img src="./pics/IMG-20220902-WA0001.jpg" alt="Company Logo" width="95px" />
+      <h1></h1>
+      <div><button id="theme-toggle" class="btn">Dark Mode</button><button class="btn btn-primary" onclick="logout()">Log-Out</button><span id="active-user"></span></div>
+    </header>
+    <nav class="top-menu">
+      <button class="menu-btn" onclick="window.location.href='dashboard.html'">Dashboard</button>
+      <button class="menu-btn" onclick="window.location.href='marketing.html'">Marketing & Analysis</button>
+      <button class="menu-btn" onclick="window.location.href='advertising.html'">Advertising</button>
+      <button class="menu-btn" onclick="window.location.href='socialmedia.html'">Social Media</button>
+      <button class="menu-btn" onclick="window.location.href='campaigns.html'">Email & SMS Campaigns</button>
+      <button class="menu-btn" onclick="window.location.href='appointments.html'">Calendar / Appointments</button>
+      <button class="menu-btn" onclick="window.location.href='humanresources.html'">Human Resources</button>
+      <button class="menu-btn" onclick="window.location.href='employees.html'">Employee Management</button>
+      <button class="menu-btn" onclick="window.location.href='clients.html'">Clients</button>
+      <button class="menu-btn" onclick="window.location.href='projects.html'">Project Management</button>
+      <button class="menu-btn" onclick="window.location.href='product.html'">Product Profit</button>
+      <button class="menu-btn" onclick="window.location.href='finance.html'">Finance & Payroll</button>
+      <button class="menu-btn" onclick="window.location.href='settings.html'">Company Settings</button>
+      <button class="menu-btn" onclick="window.location.href='it-control.html'" style="display:none" id="it-menu-btn">IT Control Center</button>
+    </nav>
+    <main class="main">
+      <section id="finance" class="panel active">
+        <h2>Finance, Quotations & Payroll</h2>
+        <div class="form-actions">
+          <button class="btn btn-secondary" type="button" onclick="exportEntity('quotes')">Export Quotations CSV</button>
+          <button class="btn btn-secondary" type="button" onclick="exportEntity('invoices')">Export Invoices CSV</button>
+          <button class="btn btn-secondary" type="button" onclick="exportEntity('payroll_runs')">Export Payroll CSV</button>
+          <button class="btn btn-secondary" type="button" onclick="exportEntity('debit_orders')">Export Debit Orders CSV</button>
+          <button class="btn" type="button" onclick="fetchAllData()">Refresh Finance</button>
+        </div>
+
+        <div class="finance-hero">
+          <div class="finance-company-card">
+            <img id="finance-company-logo" class="finance-company-logo" src="./pics/IMG-20220902-WA0001.jpg" alt="Company logo" />
+            <div>
+              <h3 id="finance-company-name">Company profile not loaded</h3>
+              <p id="finance-company-tagline" class="subtext">Add your brand profile and banking details to complete this workspace.</p>
+              <p id="finance-company-contact" class="asset-meta"></p>
+              <p id="finance-company-bank" class="asset-meta"></p>
+              <p id="finance-company-debit" class="asset-meta"></p>
+            </div>
+          </div>
+          <div class="finance-metrics-grid">
+            <article class="operations-metric"><strong id="finance-metric-quotes">$0.00</strong><span>Quotation pipeline</span><small>Total quoted value</small></article>
+            <article class="operations-metric"><strong id="finance-metric-invoices">$0.00</strong><span>Invoiced revenue</span><small>Issued invoice value</small></article>
+            <article class="operations-metric"><strong id="finance-metric-payroll">$0.00</strong><span>Salary payouts</span><small id="finance-payroll-count">0 payout record(s)</small></article>
+            <article class="operations-metric"><strong id="finance-metric-net">$0.00</strong><span>Revenue after payroll</span><small>Invoices less recorded payroll</small></article>
+            <article class="operations-metric"><strong id="finance-metric-debit-orders">0 active / $0.00</strong><span>Debit orders</span><small id="finance-debit-order-count">0 debit order mandate(s)</small></article>
+          </div>
+        </div>
+
+        <nav class="subtabs">
+          <button onclick="showFinTab('quotes')" class="subtab active" id="tab-quotes">Quotations</button>
+          <button onclick="showFinTab('invoices')" class="subtab" id="tab-invoices">Invoices</button>
+          <button onclick="showFinTab('payroll')" class="subtab" id="tab-payroll">Payroll</button>
+          <button onclick="showFinTab('payments')" class="subtab" id="tab-payments">Payments & Banking</button>
+          <button onclick="showFinTab('growth')" class="subtab" id="tab-growth">Growth</button>
+        </nav>
+
+        <div id="quotes" class="subpanel active">
+          <form id="quote-form" onsubmit="submitQuote(event)">
+            <input type="hidden" id="quote-edit-id" />
+            <label>Quotation Number<input id="quote-number" placeholder="QT-2026-001" /></label>
+            <label>Client<input id="quote-client" required /></label>
+            <label>Contact Person<input id="quote-contact-person" /></label>
+            <label>Contact Email<input id="quote-contact-email" type="email" /></label>
+            <label>Contact Phone<input id="quote-contact-phone" /></label>
+            <label>Client Address<textarea id="quote-client-address"></textarea></label>
+            <label>Issue Date<input id="quote-date" type="date" /></label>
+            <label>Valid Until<input id="quote-valid-until" type="date" /></label>
+            <label>Description<textarea id="quote-description" rows="4"></textarea></label>
+            <label>Amount<input id="quote-amount" type="number" required min="0" step="0.01" /></label>
+            <label>Status<select id="quote-status"><option>Draft</option><option>Sent</option><option>Approved</option><option>Rejected</option></select></label>
+            <label>Notes / Terms<textarea id="quote-notes" rows="3"></textarea></label>
+            <div class="form-actions">
+              <button class="btn" type="submit" id="quote-submit" data-default-label="Create Quote">Create Quote</button>
+              <button type="button" class="btn btn-secondary" onclick="resetInlineEditor('quote-form','quote-edit-id','quote-submit'); document.getElementById('quote-form').reset();">Cancel Edit</button>
+            </div>
+          </form>
+          <ul id="quote-list" class="admin-list"></ul>
+        </div>
+
+        <div id="invoices" class="subpanel">
+          <form id="invoice-form" onsubmit="submitInvoice(event)">
+            <input type="hidden" id="invoice-edit-id" />
+            <label>Invoice Number<input id="invoice-number" placeholder="INV-2026-001" /></label>
+            <label>Client<input id="invoice-client" required /></label>
+            <label>Contact Person<input id="invoice-contact-person" /></label>
+            <label>Contact Email<input id="invoice-contact-email" type="email" /></label>
+            <label>Contact Phone<input id="invoice-contact-phone" /></label>
+            <label>Client Address<textarea id="invoice-client-address"></textarea></label>
+            <label>Issue Date<input id="invoice-date" type="date" /></label>
+            <label>Due Date<input id="invoice-due-date" type="date" /></label>
+            <label>Description<textarea id="invoice-description" rows="4"></textarea></label>
+            <label>Amount<input id="invoice-amount" type="number" required min="0" step="0.01" /></label>
+            <label>Status<select id="invoice-status"><option>Unpaid</option><option>Partially Paid</option><option>Paid</option><option>Overdue</option></select></label>
+            <label>Payment Notes<textarea id="invoice-notes" rows="3"></textarea></label>
+            <div class="form-actions">
+              <button class="btn" type="submit" id="invoice-submit" data-default-label="Create Invoice">Create Invoice</button>
+              <button type="button" class="btn btn-secondary" onclick="resetInlineEditor('invoice-form','invoice-edit-id','invoice-submit'); document.getElementById('invoice-form').reset();">Cancel Edit</button>
+            </div>
+          </form>
+          <ul id="invoice-list" class="admin-list"></ul>
+        </div>
+
+        <div id="payroll" class="subpanel">
+          <form id="payroll-form" onsubmit="submitPayrollRun(event)">
+            <input type="hidden" id="payroll-edit-id" />
+            <label>Employee Name<input id="payroll-employee-name" required /></label>
+            <label>Role<input id="payroll-employee-role" /></label>
+            <label>Department<input id="payroll-department" /></label>
+            <label>Pay Period<input id="payroll-period" placeholder="May 2026" required /></label>
+            <label>Payout Date<input id="payroll-date" type="date" /></label>
+            <label>Gross Salary<input id="payroll-gross-salary" type="number" min="0" step="0.01" required /></label>
+            <label>Deductions<input id="payroll-deductions" type="number" min="0" step="0.01" value="0" /></label>
+            <label>Payment Method<select id="payroll-method"><option>Bank Transfer</option><option>Cash</option><option>Cheque</option><option>Mobile Money</option></select></label>
+            <label>Payment Status<select id="payroll-status"><option>Scheduled</option><option>Processed</option><option>Paid</option><option>On Hold</option></select></label>
+            <label>Notes<textarea id="payroll-notes" rows="3"></textarea></label>
+            <div class="form-actions">
+              <button class="btn" type="submit" id="payroll-submit" data-default-label="Record Payroll">Record Payroll</button>
+              <button type="button" class="btn btn-secondary" onclick="resetInlineEditor('payroll-form','payroll-edit-id','payroll-submit'); document.getElementById('payroll-form').reset();">Cancel Edit</button>
+            </div>
+          </form>
+          <ul id="payroll-list" class="admin-list"></ul>
+        </div>
+
+        <div id="payments" class="subpanel">
+          <div class="finance-payments-grid">
+            <section class="card">
+              <h3>Debit Order Mandates</h3>
+              <form id="debit-order-form" onsubmit="submitDebitOrder(event)">
+                <input type="hidden" id="debit-order-edit-id" />
+                <label>Customer Name<input id="debit-customer-name" required /></label>
+                <label>Bank Name<input id="debit-bank-name" required /></label>
+                <label>Account Holder<input id="debit-account-holder" required /></label>
+                <label>Account Number<input id="debit-account-number" required /></label>
+                <label>Branch Code<input id="debit-branch-code" /></label>
+                <label>Account Type<select id="debit-account-type"><option>Cheque</option><option>Savings</option><option>Transmission</option></select></label>
+                <label>Debit Day<input id="debit-day" type="number" min="1" max="31" /></label>
+                <label>Amount<input id="debit-amount" type="number" min="0" step="0.01" required /></label>
+                <label>Reference<input id="debit-reference" /></label>
+                <label>Status<select id="debit-status"><option>Pending Approval</option><option>Active</option><option>Paused</option><option>Cancelled</option></select></label>
+                <label>Notes<textarea id="debit-notes" rows="3"></textarea></label>
+                <div class="form-actions">
+                  <button class="btn" type="submit" id="debit-order-submit" data-default-label="Save Debit Order">Save Debit Order</button>
+                  <button type="button" class="btn btn-secondary" onclick="resetInlineEditor('debit-order-form','debit-order-edit-id','debit-order-submit'); document.getElementById('debit-order-form').reset();">Cancel Edit</button>
+                </div>
+              </form>
+              <ul id="debit-order-list" class="admin-list"></ul>
+            </section>
+
+            <section class="card">
+              <h3>Company Banking Details</h3>
+              <form id="company-form" onsubmit="submitCompany(event)">
+                <label>Company Name<input type="text" id="company-name" required /></label>
+                <label>Address<textarea id="company-address"></textarea></label>
+                <label>Phone<input type="text" id="company-phone" /></label>
+                <label>Email<input type="email" id="company-email" /></label>
+                <label>Website<input type="url" id="company-website" /></label>
+                <label>Contact Person<input type="text" id="company-contact-name" /></label>
+                <label>Contact Title<input type="text" id="company-contact-title" /></label>
+                <label>Brand Tagline<input type="text" id="company-tagline" /></label>
+                <label>Logo Path / URL<input type="text" id="company-logo-url" placeholder="./pics/IMG-20220902-WA0001.jpg" /></label>
+                <label>Bank Name<input type="text" id="company-bank-name" /></label>
+                <label>Bank Account Name<input type="text" id="company-bank-account-name" /></label>
+                <label>Bank Account Number<input type="text" id="company-bank-account-number" /></label>
+                <label>Branch Code<input type="text" id="company-bank-branch-code" /></label>
+                <label>Account Type<input type="text" id="company-bank-account-type" placeholder="Business Cheque" /></label>
+                <label>Debit Order Reference<input type="text" id="company-debit-order-reference" /></label>
+                <label>Debit Order Collection Day<input type="number" id="company-debit-order-day" min="1" max="31" /></label>
+                <label>Identity / Sync Notes<textarea id="company-sync-notes"></textarea></label>
+                <button type="submit" class="btn">Save Company Info</button>
+              </form>
+            </section>
+          </div>
+        </div>
+
+        <div id="growth" class="subpanel">
+          <div class="finance-growth-grid">
+            <section class="card">
+              <h3>Revenue Growth</h3>
+              <canvas id="finance-revenue-chart" width="640" height="280"></canvas>
+            </section>
+            <section class="card">
+              <h3>Payroll Trend</h3>
+              <canvas id="finance-payroll-chart" width="640" height="280"></canvas>
+            </section>
+          </div>
+          <section class="card">
+            <h3>Business Growth Story</h3>
+            <p id="finance-growth-story" class="subtext">Finance growth insights will appear here after loading company, invoice, payroll, and debit-order data.</p>
+          </section>
+        </div>
+      </section>
+    </main>
+  </div>
+  <script src="./build-config.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>

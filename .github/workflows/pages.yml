@@ -1,4 +1,4 @@
-name: Publish SiteLedger to GitHub Pages
+name: Publish M Afri Sci app to GitHub Pages
 
 on:
   push:
@@ -22,15 +22,17 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
-      - name: Prepare static site
-        run: |
-          mkdir -p _site/supabase
-          cp index.html app.js styles.css auth.css _site/
-          cp supabase/config.js supabase/remote.js _site/supabase/
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Build complete web publication
+        run: npm run build:web
+        env:
+          APP_BUILD_TARGET: web
       - uses: actions/configure-pages@v5
       - uses: actions/upload-pages-artifact@v3
         with:
-          path: _site
+          path: mobile-web
       - name: Deploy to GitHub Pages
         id: deployment
         uses: actions/deploy-pages@v4

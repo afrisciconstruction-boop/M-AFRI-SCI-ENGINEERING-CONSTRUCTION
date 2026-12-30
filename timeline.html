@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#0b1e3b" />
+  <title>Company Timeline</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body data-page="timeline">
+  <div class="app-shell" id="app-shell">
+    <header class="topbar">
+      <img src="./pics/IMG-20220902-WA0001.jpg" alt="Company Logo" width="95px"><h1></h1>
+      <div><button id="theme-toggle" class="btn">Dark Mode</button><button class="btn btn-primary" onclick="logout()">Log-Out</button><span id="active-user"></span></div>
+    </header>
+    <nav class="top-menu">
+      <button class="menu-btn" onclick="window.location.href='dashboard.html'">Dashboard</button>
+      <button class="menu-btn" onclick="window.location.href='timeline.html'">Company Timeline</button>
+      <button class="menu-btn" onclick="window.location.href='marketing.html'">Marketing & Analysis</button>
+      <button class="menu-btn" onclick="window.location.href='advertising.html'">Advertising</button>
+      <button class="menu-btn" onclick="window.location.href='socialmedia.html'">Social Media</button>
+      <button class="menu-btn" onclick="window.location.href='campaigns.html'">Email & SMS Campaigns</button>
+      <button class="menu-btn" onclick="window.location.href='appointments.html'">Calendar / Appointments</button>
+      <button class="menu-btn" onclick="window.location.href='humanresources.html'">Human Resources</button>
+      <button class="menu-btn" onclick="window.location.href='clients.html'">Clients</button>
+      <button class="menu-btn" onclick="window.location.href='projects.html'">Project Management</button><button class="menu-btn" onclick="window.location.href='product.html'">Product Profit</button>
+      <button class="menu-btn" onclick="window.location.href='employees.html'">Employee Management</button>
+      <button class="menu-btn" onclick="window.location.href='finance.html'">Quotation & Invoice</button>
+      <button class="menu-btn" onclick="window.location.href='settings.html'">Company Settings</button>
+      <button class="menu-btn" onclick="window.location.href='it-control.html'" style="display:none" id="it-menu-btn">IT Control Center</button>
+    </nav>
+    <main class="main">
+      <section id="timeline" class="panel active">
+        <h2>Company Timeline</h2>
+        <p class="subtext">Publish internal letters, company notices, and operational updates in one place for the whole team.</p>
+        <section class="timeline-composer-card" id="timeline-composer-card">
+          <h3>Post a New Update</h3>
+          <form id="timeline-form">
+            <input type="hidden" id="timeline-edit-id" />
+            <div class="timeline-form-grid">
+              <label>Headline<input id="timeline-title" required /></label>
+              <label>Category
+                <select id="timeline-category">
+                  <option value="General">General</option>
+                  <option value="Letter">Letter</option>
+                  <option value="Operations">Operations</option>
+                  <option value="People">People</option>
+                  <option value="Urgent">Urgent</option>
+                </select>
+              </label>
+              <label>Audience<input id="timeline-audience" value="All employees" /></label>
+              <label class="department-form-span">Update<textarea id="timeline-body" rows="6" required placeholder="Share the latest company letter, field update, milestone, or notice"></textarea></label>
+            </div>
+            <div class="form-actions">
+              <button class="btn" type="submit" id="timeline-submit" data-default-label="Publish Update">Publish Update</button>
+              <button type="button" class="btn btn-secondary" onclick="resetInlineEditor('timeline-form','timeline-edit-id','timeline-submit'); document.getElementById('timeline-form').reset(); document.getElementById('timeline-audience').value='All employees';">Cancel Edit</button>
+            </div>
+          </form>
+        </section>
+        <div id="timeline-feed" class="timeline-feed"></div>
+      </section>
+    </main>
+  </div>
+  <script src="./build-config.js"></script><script src="app.js"></script>
+</body>
+</html>
