@@ -47,7 +47,7 @@ function getReleaseApiRoot() {
       : releaseEnv.MOBILE_API_ROOT || releaseEnv.APP_API_ROOT
   );
   if (buildTarget === 'web') {
-    return apiRoot.startsWith('https://') ? apiRoot : '';
+    return apiRoot.startsWith('https://') ? apiRoot : 'https://cdynikgclmfwuqdjnqbu.supabase.co/functions/v1/backend/api';
   }
   if (apiRoot.startsWith('https://')) return apiRoot;
   if (isPrivateHttpApiRoot(apiRoot)) return apiRoot;

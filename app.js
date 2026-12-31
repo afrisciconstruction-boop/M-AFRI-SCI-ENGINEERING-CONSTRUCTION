@@ -1,4 +1,5 @@
 const APP_CONFIG = window.__APP_CONFIG__ || {};
+const DEFAULT_WEB_API_ROOT = 'https://cdynikgclmfwuqdjnqbu.supabase.co/functions/v1/backend/api';
 const THEME_OPTIONS = ['light', 'dark'];
 const THEME_META_COLORS = {
   light: '#102744',
@@ -30,6 +31,10 @@ function isLocalHostName(hostname) {
   return ['localhost', '127.0.0.1', '::1'].includes(String(hostname || '').toLowerCase());
 }
 
+function isStaticPagesHost(hostname) {
+  return String(hostname || '').toLowerCase().endsWith('.github.io');
+}
+
 function getConfiguredPort() {
   const port = Number(APP_CONFIG.apiPort || window.__API_PORT__);
   return Number.isFinite(port) && port > 0 ? port : 4000;
@@ -51,8 +56,9 @@ function syncApiRootLoginVisibility() {
   const apiRootInput = document.getElementById('api-root-input');
   if (!apiRootSection || !apiRootInput) return;
   const isPrivilegedLogin = canConfigureApiFromUsername(usernameInput?.value);
-  apiRootSection.hidden = !isPrivilegedLogin;
-  apiRootInput.disabled = !isPrivilegedLogin;
+  const hasAutomaticApiRoot = Boolean(DEFAULT_API_ROOT);
+  apiRootSection.hidden = !isPrivilegedLogin || hasAutomaticApiRoot;
+  apiRootInput.disabled = !isPrivilegedLogin || hasAutomaticApiRoot;
   if (isPrivilegedLogin) {
     apiRootInput.value = normalizeApiRoot(apiRootInput.value || window.localStorage.getItem('apiRoot'));
   } else {
@@ -61,6 +67,7 @@ function syncApiRootLoginVisibility() {
 }
 
 const DEFAULT_API_ROOT = (() => {
+  if (isStaticPagesHost(window.location.hostname)) return DEFAULT_WEB_API_ROOT;
   const configuredApiRoot = normalizeApiRoot(
     window.localStorage.getItem('apiRoot')
     || APP_CONFIG.apiRoot
@@ -76,6 +83,7 @@ const DEFAULT_API_ROOT = (() => {
 })();
 
 function getApiRootCandidates(preferredApiRoot = '') {
+  if (isStaticPagesHost(window.location.hostname)) return [DEFAULT_WEB_API_ROOT];
   const configuredPort = getConfiguredPort();
   const currentOriginApi = normalizeApiRoot(`${window.location.origin}/api`);
   const localhostApi = `http://127.0.0.1:${configuredPort}/api`;
@@ -95,6 +103,7 @@ function getApiRootCandidates(preferredApiRoot = '') {
 }
 
 function getApiRoot() {
+  if (isStaticPagesHost(window.location.hostname)) return DEFAULT_WEB_API_ROOT;
   const typedApiRoot = getTypedApiRoot();
   if (typedApiRoot) return typedApiRoot;
   const storedApiRoot = normalizeApiRoot(window.localStorage.getItem('apiRoot'));
